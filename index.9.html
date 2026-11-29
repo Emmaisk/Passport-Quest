@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassportQuest — Version 9</title>
+
+  <style>
+    :root {
+      --bg: #061326;
+      --bg-2: #0b1f3d;
+      --card: rgba(14, 31, 58, 0.92);
+      --card-2: rgba(18, 39, 73, 0.95);
+      --text: #eef4ff;
+      --muted: #a9b8d6;
+      --line: rgba(255,255,255,0.1);
+      --blue: #79c2ff;
+      --blue-2: #4d8fff;
+      --green: #6fd18b;
+      --danger: #ff7d95;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(66, 118, 220, 0.25), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(92, 168, 255, 0.18), transparent 22%),
+        linear-gradient(135deg, #04101f 0%, #07172d 38%, #0a2142 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 6%;
+      backdrop-filter: blur(12px);
+      background: rgba(4, 14, 28, 0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand span:last-child {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .version-badge {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(121,194,255,0.35);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: rgba(121,194,255,0.08);
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      padding: 60px 6% 40px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5.8vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 17px 26px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8ccfff, #6aa7ff);
+      color: #04101f;
+      box-shadow: 0 12px 30px rgba(106, 167, 255, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary,
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-secondary:hover,
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 500px;
+    }
+
+    .hero-orbit,
+    .hero-orbit-2 {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(121,194,255,0.16);
+    }
+
+    .hero-orbit {
+      width: 430px;
+      height: 430px;
+    }
+
+    .hero-orbit-2 {
+      width: 540px;
+      height: 540px;
+      border-style: dashed;
+    }
+
+    .hero-planet {
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 30%, rgba(142, 220, 255, 0.22), transparent 20%),
+        radial-gradient(circle at 60% 65%, rgba(70, 123, 255, 0.35), transparent 30%),
+        radial-gradient(circle at center, #123d76 0%, #0b2a52 48%, #071a35 100%);
+      box-shadow:
+        inset -25px -35px 80px rgba(0,0,0,0.35),
+        0 0 90px rgba(76, 139, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-planet::before,
+    .hero-planet::after {
+      content: "";
+      position: absolute;
+      background: rgba(122, 211, 167, 0.85);
+      border-radius: 45% 55% 50% 50%;
+      filter: blur(0.5px);
+    }
+
+    .hero-planet::before {
+      width: 120px;
+      height: 80px;
+      left: 60px;
+      top: 80px;
+      transform: rotate(-12deg);
+    }
+
+    .hero-planet::after {
+      width: 90px;
+      height: 130px;
+      right: 70px;
+      bottom: 60px;
+      transform: rotate(18deg);
+    }
+
+    .section {
+      padding: 40px 6% 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 26px;
+    }
+
+    .section-heading .tag {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(121,194,255,0.25);
+      color: var(--blue);
+      background: rgba(121,194,255,0.06);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .globe-card,
+    .side-card,
+    .passport-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .globe-card {
+      padding: 18px;
+      min-height: 650px;
+    }
+
+    #globeViz {
+      width: 100%;
+      height: 610px;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(17, 43, 85, 0.9), rgba(6, 19, 38, 0.95));
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-card {
+      padding: 22px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid rgba(121,194,255,0.22);
+      color: var(--blue);
+      background: rgba(121,194,255,0.05);
+    }
+
+    .side-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .side-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .challenge-status {
+      min-height: 48px;
+      color: #dbe8ff !important;
+      font-weight: 600;
+    }
+
+    .country-name {
+      font-size: 1.6rem !important;
+      margin-bottom: 8px !important;
+    }
+
+    .country-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.6rem;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .passport-box {
+      padding: 24px;
+    }
+
+    .passport-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .passport-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .passport-header p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .stamp-card,
+    .empty-passport {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .stamp-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .stamp-card p,
+    .empty-passport p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #8de2a7;
+      background: rgba(111,209,139,0.1);
+      border: 1px solid rgba(111,209,139,0.25);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      padding: 20px 6% 60px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .footer-note code {
+      color: white;
+    }
+
+    .success {
+      color: #9ef0b5 !important;
+    }
+
+    .error {
+      color: #ffb2be !important;
+    }
+
+    .warning {
+      color: #ffd79c !important;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .explorer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 30px;
+      }
+
+      .hero-visual {
+        min-height: 340px;
+      }
+
+      .hero-orbit {
+        width: 300px;
+        height: 300px;
+      }
+
+      .hero-orbit-2 {
+        width: 380px;
+        height: 380px;
+      }
+
+      .hero-planet {
+        width: 230px;
+        height: 230px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      #globeViz {
+        height: 440px;
+      }
+
+      .globe-card {
+        min-height: auto;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .country-actions,
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span>🌍</span>
+      <span>Passport</span><span>Quest</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#passport">Mon passeport</a>
+      <span class="version-badge">VERSION 9.0</span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div>
+        <div class="eyebrow">NOUVELLE EXPÉRIENCE D’EXPLORATION</div>
+        <h1>Fais tourner la Terre.<br>Choisis un pays.<br>Commence ton voyage.</h1>
+        <p>
+          Dans cette V9, PassportQuest devient plus immersif :
+          tu peux explorer un globe terrestre interactif, relever un défi express
+          et ajouter les pays découverts dans ton passeport virtuel.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-primary">Commencer à explorer</a>
+          <a href="#passport" class="btn btn-secondary">Voir mon passeport</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
+        <div class="hero-orbit-2"></div>
+        <div class="hero-planet"></div>
+      </div>
+    </section>
+
+    <section class="section" id="explorer">
+      <div class="section-heading">
+        <div class="tag">MODE EXPLORATEUR</div>
+        <h2>Explore le monde sur un globe interactif</h2>
+        <p>
+          Clique sur un pays pour le découvrir, relève un défi express et commence à compléter ton passeport.
+          Les pays tamponnés sont sauvegardés automatiquement dans ton navigateur.
+        </p>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="globe-card">
+          <div id="globeViz"></div>
+        </div>
+
+        <div class="side-column">
+          <div class="side-card">
+            <div class="pill">Défi express</div>
+            <h3 id="challengeTitle">Chargement du défi...</h3>
+            <p id="challengeStatus" class="challenge-status">
+              Prépare-toi à cliquer sur le bon pays.
+            </p>
+            <button class="btn btn-primary" id="newChallengeBtn">Nouveau défi</button>
+          </div>
+
+          <div class="side-card">
+            <div class="pill">Pays sélectionné</div>
+            <h3 id="countryName" class="country-name">Aucun pays sélectionné</h3>
+            <p id="countryFact">
+              Fais tourner le globe puis clique sur un pays pour afficher ses informations.
+            </p>
+            <div class="country-actions">
+              <button class="btn btn-primary" id="stampBtn">Tamponner mon passeport</button>
+              <button class="btn btn-ghost" id="removeBtn">Retirer du passeport</button>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="pill">Progression</div>
+            <div class="mini-stats">
+              <div class="stat-card">
+                <strong id="statStamped">0</strong>
+                <span>Pays explorés</span>
+              </div>
+              <div class="stat-card">
+                <strong id="statTotal">0</strong>
+                <span>Pays disponibles</span>
+              </div>
+              <div class="stat-card">
+                <strong id="statPercent">0%</strong>
+                <span>Progression</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="passport">
+      <div class="section-heading">
+        <div class="tag">MON PASSEPORT</div>
+        <h2>Mes tampons d’exploration</h2>
+        <p>
+          Chaque pays validé rejoint ton passeport virtuel.
+          Dans les prochaines versions, on pourra y ajouter des catégories par continent, des badges et des niveaux.
+        </p>
+      </div>
+
+      <div class="passport-box">
+        <div class="passport-header">
+          <div>
+            <h3>Passeport d’exploration PassportQuest</h3>
+            <p>Retrouve ici tous les pays que tu as tamponnés pendant tes explorations.</p>
+          </div>
+
+          <button class="btn btn-ghost" id="resetPassportBtn">Réinitialiser le passeport</button>
+        </div>
+
+        <div class="passport-grid" id="passportGrid"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <strong>Ressources à noter pour le prof :</strong><br>
+      - Bibliothèque du globe : <code>Globe.gl</code><br>
+      - Données des pays : <code>world.geojson</code><br>
+      - Texture de la Terre : image d’exemple fournie par <code>three-globe</code>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+
+  <script>
+    const WORLD_GEOJSON_URL = "https://cdn.jsdelivr.net/gh/holtzy/D3-graph-gallery@master/DATA/world.geojson";
+    const EARTH_TEXTURE = "https://unpkg.com/three-globe/example/img/earth-night.jpg";
+
+    const featuredFacts = {
+      "France": "La France est connue pour Paris, la tour Eiffel et son rôle majeur dans l’histoire européenne.",
+      "Italy": "L’Italie est célèbre pour Rome, son patrimoine antique et sa forte identité culturelle.",
+      "Spain": "L’Espagne se distingue par Madrid, Barcelone et une grande diversité régionale.",
+      "Portugal": "Le Portugal possède une longue histoire maritime et Lisbonne comme capitale.",
+      "Germany": "L’Allemagne est l’une des principales puissances économiques d’Europe.",
+      "Belgium": "La Belgique abrite Bruxelles, capitale politique importante de l’Union européenne.",
+      "Morocco": "Le Maroc se situe en Afrique du Nord, avec Rabat comme capitale.",
+      "Algeria": "L’Algérie est le plus vaste pays d’Afrique et se situe au Maghreb.",
+      "Tunisia": "La Tunisie se trouve en Afrique du Nord et possède une façade méditerranéenne.",
+      "Egypt": "L’Égypte est célèbre pour les pyramides de Gizeh et le Nil.",
+      "Brazil": "Le Brésil est le plus grand pays d’Amérique du Sud.",
+      "Argentina": "L’Argentine est connue pour Buenos Aires et la Patagonie.",
+      "Canada": "Le Canada est le deuxième plus grand pays du monde par superficie.",
+      "United States of America": "Les États-Unis couvrent une grande partie de l’Amérique du Nord.",
+      "Mexico": "Le Mexique relie l’Amérique du Nord et l’Amérique latine.",
+      "Japan": "Le Japon est un archipel d’Asie de l’Est connu pour Tokyo.",
+      "India": "L’Inde est l’un des pays les plus peuplés du monde.",
+      "China": "La Chine occupe une place majeure dans la géopolitique mondiale.",
+      "Australia": "L’Australie est à la fois un pays et un continent.",
+      "South Africa": "L’Afrique du Sud est un pays important du sud du continent africain."
+    };
+
+    let countriesData = [];
+    let selectedCountry = null;
+    let challengeCountryName = null;
+
+    let passportStamps = loadPassport();
+
+    const countryNameEl = document.getElementById("countryName");
+    const countryFactEl = document.getElementById("countryFact");
+    const challengeTitleEl = document.getElementById("challengeTitle");
+    const challengeStatusEl = document.getElementById("challengeStatus");
+    const passportGridEl = document.getElementById("passportGrid");
+    const statStampedEl = document.getElementById("statStamped");
+    const statTotalEl = document.getElementById("statTotal");
+    const statPercentEl = document.getElementById("statPercent");
+
+    const globe = Globe()(document.getElementById("globeViz"))
+      .globeImageUrl(EARTH_TEXTURE)
+      .backgroundColor("rgba(0,0,0,0)")
+      .showAtmosphere(true)
+      .atmosphereColor("#78bfff")
+      .atmosphereAltitude(0.16)
+      .lineHoverPrecision(0)
+      .polygonStrokeColor(() => "rgba(255,255,255,0.22)")
+      .polygonCapColor(d => getPolygonCapColor(d))
+      .polygonSideColor(d => getPolygonSideColor(d))
+      .polygonAltitude(d => getPolygonAltitude(d))
+      .onPolygonHover(hoverD => {
+        document.body.style.cursor = hoverD ? "pointer" : "default";
+      })
+      .onPolygonClick(country => {
+        selectedCountry = country;
+        updateSelectedCountryCard();
+        refreshGlobeStyle();
+        checkChallenge(getCountryName(country));
+      });
+
+    globe.pointOfView({ altitude: 2.1 });
+
+    const controls = globe.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.4;
+    controls.enablePan = false;
+    controls.minDistance = 140;
+    controls.maxDistance = 380;
+
+    fetch(WORLD_GEOJSON_URL)
+      .then(res => res.json())
+      .then(data => {
+        countriesData = data.features.filter(feature => getCountryName(feature));
+        globe.polygonsData(countriesData);
+        pickNewChallenge();
+        renderPassport();
+        refreshStats();
+      })
+      .catch(() => {
+        challengeTitleEl.textContent = "Erreur de chargement";
+        challengeStatusEl.textContent = "Le globe n’a pas réussi à charger les données du monde.";
+        challengeStatusEl.className = "challenge-status error";
+      });
+
+    document.getElementById("newChallengeBtn").addEventListener("click", pickNewChallenge);
+    document.getElementById("stampBtn").addEventListener("click", stampSelectedCountry);
+    document.getElementById("removeBtn").addEventListener("click", removeSelectedCountry);
+    document.getElementById("resetPassportBtn").addEventListener("click", resetPassport);
+
+    function getCountryName(feature) {
+      return feature?.properties?.name || feature?.properties?.NAME || "Pays inconnu";
+    }
+
+    function loadPassport() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("pqPassportStamps") || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.map(item => {
+          if (typeof item === "string") {
+            return { name: item, stampedAt: new Date().toISOString() };
+          }
+          return item;
+        });
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function savePassport() {
+      localStorage.setItem("pqPassportStamps", JSON.stringify(passportStamps));
+    }
+
+    function isStamped(name) {
+      return passportStamps.some(stamp => stamp.name === name);
+    }
+
+    function stampSelectedCountry() {
+      if (!selectedCountry) {
+        countryFactEl.textContent = "Sélectionne d’abord un pays sur le globe.";
+        return;
+      }
+
+      const name = getCountryName(selectedCountry);
+
+      if (isStamped(name)) {
+        countryFactEl.textContent = name + " est déjà présent dans ton passeport.";
+        return;
+      }
+
+      passportStamps.push({
+        name: name,
+        stampedAt: new Date().toISOString()
+      });
+
+      savePassport();
+      renderPassport();
+      refreshStats();
+      refreshGlobeStyle();
+
+      countryFactEl.textContent = name + " a bien été ajouté à ton passeport virtuel !";
+    }
+
+    function removeSelectedCountry() {
+      if (!selectedCountry) {
+        countryFactEl.textContent = "Sélectionne d’abord un pays à retirer.";
+        return;
+      }
+
+      const name = getCountryName(selectedCountry);
+      passportStamps = passportStamps.filter(stamp => stamp.name !== name);
+
+      savePassport();
+      renderPassport();
+      refreshStats();
+      refreshGlobeStyle();
+
+      countryFactEl.textContent = name + " a été retiré de ton passeport.";
+    }
+
+    function resetPassport() {
+      const confirmReset = confirm("Veux-tu vraiment réinitialiser ton passeport ?");
+      if (!confirmReset) return;
+
+      passportStamps = [];
+      savePassport();
+      renderPassport();
+      refreshStats();
+      refreshGlobeStyle();
+    }
+
+    function renderPassport() {
+      if (passportStamps.length === 0) {
+        passportGridEl.innerHTML = `
+          <div class="empty-passport">
+            <h4>Ton passeport est encore vide</h4>
+            <p>
+              Clique sur des pays sur le globe puis ajoute-les à ton passeport.
+              Cette fonctionnalité sera enrichie dans les prochaines versions avec des badges et des continents.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const sortedStamps = [...passportStamps].sort((a, b) => a.name.localeCompare(b.name));
+
+      passportGridEl.innerHTML = sortedStamps.map(stamp => `
+        <div class="stamp-card">
+          <div class="stamp-badge">Tampon validé</div>
+          <h4>${stamp.name}</h4>
+          <p>Ajouté au passeport le ${formatDate(stamp.stampedAt)}</p>
+        </div>
+      `).join("");
+    }
+
+    function formatDate(dateString) {
+      try {
+        return new Date(dateString).toLocaleDateString("fr-FR");
+      } catch (error) {
+        return "date inconnue";
+      }
+    }
+
+    function refreshStats() {
+      const stampedCount = passportStamps.length;
+      const total = countriesData.length || 0;
+      const percent = total ? Math.round((stampedCount / total) * 100) : 0;
+
+      statStampedEl.textContent = stampedCount;
+      statTotalEl.textContent = total;
+      statPercentEl.textContent = percent + "%";
+    }
+
+    function getPolygonCapColor(country) {
+      const name = getCountryName(country);
+
+      if (selectedCountry && getCountryName(selectedCountry) === name) {
+        return "rgba(124, 196, 255, 0.95)";
+      }
+
+      if (isStamped(name)) {
+        return "rgba(106, 212, 141, 0.95)";
+      }
+
+      return "rgba(112, 152, 224, 0.52)";
+    }
+
+    function getPolygonSideColor(country) {
+      const name = getCountryName(country);
+
+      if (selectedCountry && getCountryName(selectedCountry) === name) {
+        return "rgba(78, 135, 236, 0.9)";
+      }
+
+      if (isStamped(name)) {
+        return "rgba(68, 150, 98, 0.8)";
+      }
+
+      return "rgba(55, 89, 150, 0.15)";
+    }
+
+    function getPolygonAltitude(country) {
+      const name = getCountryName(country);
+
+      if (selectedCountry && getCountryName(selectedCountry) === name) {
+        return 0.14;
+      }
+
+      if (isStamped(name)) {
+        return 0.08;
+      }
+
+      return 0.03;
+    }
+
+    function refreshGlobeStyle() {
+      globe
+        .polygonCapColor(d => getPolygonCapColor(d))
+        .polygonSideColor(d => getPolygonSideColor(d))
+        .polygonAltitude(d => getPolygonAltitude(d));
+    }
+
+    function updateSelectedCountryCard() {
+      if (!selectedCountry) {
+        countryNameEl.textContent = "Aucun pays sélectionné";
+        countryFactEl.textContent = "Fais tourner le globe puis clique sur un pays pour afficher ses informations.";
+        return;
+      }
+
+      const name = getCountryName(selectedCountry);
+      countryNameEl.textContent = name;
+
+      if (featuredFacts[name]) {
+        countryFactEl.textContent = featuredFacts[name];
+      } else {
+        countryFactEl.textContent =
+          name + " a bien été sélectionné. Dans les prochaines versions, ce pays pourra lancer un mini-quiz dédié.";
+      }
+    }
+
+    function pickNewChallenge() {
+      if (!countriesData.length) return;
+
+      const randomCountry = countriesData[Math.floor(Math.random() * countriesData.length)];
+      challengeCountryName = getCountryName(randomCountry);
+
+      challengeTitleEl.textContent = "Trouve ce pays : " + challengeCountryName;
+      challengeStatusEl.textContent = "Clique sur le bon territoire directement sur le globe.";
+      challengeStatusEl.className = "challenge-status";
+    }
+
+    function checkChallenge(clickedCountryName) {
+      if (!challengeCountryName) return;
+
+      if (clickedCountryName === challengeCountryName) {
+        challengeStatusEl.textContent =
+          "Bravo ! Tu as trouvé " + challengeCountryName + ". Tu peux maintenant le tamponner dans ton passeport.";
+        challengeStatusEl.className = "challenge-status success";
+      } else {
+        challengeStatusEl.textContent =
+          clickedCountryName + " n’est pas la bonne réponse. Essaie encore ou lance un nouveau défi.";
+        challengeStatusEl.className = "challenge-status warning";
+      }
+    }
+  </script>
+</body>
+</html>
