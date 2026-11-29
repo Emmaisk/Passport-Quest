@@ -757,8 +757,8 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
    </div>
    <div id="atlasChronoPanel" hidden>
     <span class="eyebrow">03 / CONTRE LA MONTRE</span>
-    <h3 id="atlasChronoTitle">60 secondes pour explorer</h3>
-    <div id="atlasTime" class="atlas-timer" role="timer">01:00</div>
+    <h3 id="atlasChronoTitle">2 minutes pour explorer</h3>
+    <div id="atlasTime" class="atlas-timer" role="timer">02:00</div>
     <div class="atlas-clock-track"><span id="atlasTimeFill"></span></div>
     <div class="atlas-chrono-stats"><div class="atlas-stat"><span>Score</span><strong id="atlasChronoScore">0</strong></div><div class="atlas-stat"><span>Record personnel</span><strong id="atlasChronoBest">0</strong></div></div>
     <p id="atlasChronoStatus" class="atlas-status" aria-live="polite">Retrouve le plus de pays possible. Chaque bonne réponse rapporte un point ; le territoire suivant apparaît automatiquement.</p>
@@ -1551,7 +1551,7 @@ restoreGame();
  let globe=null,countries=[],pool=[],selected=null,target=null,hover=null,busy=false,ready=false,mode="free",lastCorrect=null;
  let catalogState="idle",catalog2=new Map(),catalog3=new Map(),catalogNames=new Map();
  let mini=null;
- const CHRONO_KEY="passportquest_v13_chrono_best",DURATION=60;
+ const CHRONO_KEY="passportquest_v13_chrono_best",DURATION=120;
  let chronoBest=safeInt(pqRead(CHRONO_KEY)),chrono=null,chronoTimer=null;
  el("atlasChronoBest").textContent=chronoBest;
  function save(){
@@ -1814,8 +1814,8 @@ restoreGame();
   el("atlasChronoStatus").textContent="Bien joué ! +1 point.";chronoNext();
  }
  function resetChronoView(){
-  chrono=null;stopClock();el("atlasTime").textContent="01:00";el("atlasTime").classList.remove("urgent");el("atlasTimeFill").style.width="100%";
-  el("atlasChronoTitle").textContent="60 secondes pour explorer";el("atlasChronoScore").textContent="0";
+  chrono=null;stopClock();el("atlasTime").textContent="02:00";el("atlasTime").classList.remove("urgent");el("atlasTimeFill").style.width="100%";
+  el("atlasChronoTitle").textContent="2 minutes pour explorer";el("atlasChronoScore").textContent="0";
   el("atlasChronoStatus").textContent="Retrouve le plus de pays possible. Chaque bonne réponse rapporte un point ; le territoire suivant apparaît automatiquement.";
   el("atlasChronoStart").hidden=false;el("atlasChronoStart").disabled=!ready;el("atlasChronoStart").textContent="Lancer le chrono →";el("atlasChronoSkip").hidden=true;el("atlasChronoStop").hidden=true;
  }
