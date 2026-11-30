@@ -29,8 +29,5 @@ HTML, CSS et JavaScript natif ; Globe.gl pour la cartographie 3D, données Natur
 
 - [index.14.html](index.14.html) : version finale.
 - Les fichiers numérotés précédents conservent les étapes du développement.
-- `index.html` contient encore la V8 : utiliser le lien explicite de la V14 ci-dessus.
-
-Aucun compte ni serveur applicatif n'est nécessaire. Une connexion Internet et un navigateur compatible WebGL sont recommandés pour toutes les fonctionnalités.
 
 Les crédits des ressources et les limites du projet sont détaillés dans la [documentation technique](technique.md).
