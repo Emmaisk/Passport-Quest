@@ -13,9 +13,9 @@ Aucune installation de dépendances npm, clé API, base de données, inscription
 
 ## 2. Accès direct à la version finale
 
-Ouvrir [PassportQuest V14](https://emmaisk.github.io/Passport-Quest/index.14.html).
+Ouvrir [PassportQuest V14](https://emmaisk.github.io/Passport-Quest/).
 
-La version finale est enregistrée dans `index.14.html`. Le fichier `index.html` correspond encore à la V8 ; il faut donc utiliser l'adresse explicite de la V14 pour évaluer le projet. Les versions numérotées précédentes sont conservées pour retracer son évolution.
+Le fichier `index.html` est le point d'entrée du site et contient la version finale V14. Les fichiers numérotés sont conservés pour retracer l'évolution du projet.
 
 ## 3. Récupérer le projet
 
@@ -34,7 +34,7 @@ Sur le [dépôt GitHub](https://github.com/Emmaisk/Passport-Quest), choisir **Co
 
 ## 4. Lancer le site localement
 
-Il est possible d'ouvrir directement `index.14.html` dans le navigateur. Toutefois, un serveur HTTP local est recommandé pour un comportement plus proche de GitHub Pages, notamment pour le stockage et les requêtes vers des ressources externes.
+Il est possible d'ouvrir directement `index.html` dans le navigateur. Toutefois, un serveur HTTP local est recommandé pour un comportement plus proche de GitHub Pages, notamment pour le stockage et les requêtes vers des ressources externes.
 
 Depuis la racine du dossier, avec Python 3 :
 
@@ -46,7 +46,7 @@ Selon l'installation, utiliser `python3` (macOS ou Linux) ou `py -m http.server 
 
 Ouvrir ensuite :
 
-`http://localhost:8000/index.14.html`
+`http://localhost:8000/index.html`
 
 Pour arrêter le serveur, revenir au terminal et appuyer sur Ctrl+C.
 
@@ -55,7 +55,7 @@ flowchart TD
     A["Dépôt GitHub Passport-Quest"] --> B["Cloner ou télécharger le ZIP"]
     B --> C["Ouvrir le dossier du projet"]
     C --> D["Lancer un serveur HTTP local"]
-    D --> E["Ouvrir localhost:8000/index.14.html"]
+    D --> E["Ouvrir localhost:8000/index.html"]
     E --> F{"Le site fonctionne ?"}
     F -->|"Oui"| G["Tester les quiz et les fonctionnalités"]
     F -->|"Non"| H["Vérifier le navigateur et la connexion"]
@@ -69,15 +69,14 @@ Le projet est conçu pour un hébergement statique. Pour publier une copie du d�
 1. Déposer les fichiers à la racine du dépôt GitHub et effectuer un commit sur la branche principale.
 2. Ouvrir **Settings → Pages** dans le dépôt.
 3. Dans la rubrique Build and deployment, choisir **Deploy from a branch**, sélectionner la branche `main` et le dossier `/ (root)`, puis enregistrer.
-4. Après le déploiement, utiliser l'adresse du site suivie de `/index.14.html`.
-5. Si la version finale doit devenir la page d'entrée du site, remplacer volontairement le contenu de `index.html` par la V14 après avoir conservé l'ancienne version. Cette étape n'a pas été effectuée dans le cadre de la rédaction de cette documentation.
+4. Après le déploiement, ouvrir l'adresse principale du site : GitHub Pages sert automatiquement le fichier `index.html`.
 
 ```mermaid
 flowchart LR
     A["Fichiers HTML et Markdown"] --> B["Commit sur main"]
     B --> C["GitHub Pages — racine"]
     C --> D["Déploiement statique"]
-    D --> E["URL publique index.14.html"]
+    D --> E["URL principale du site"]
     B --> F["Documentation Markdown sur GitHub"]
 ```
 
@@ -107,7 +106,7 @@ Ce scénario de recette permet de vérifier les principales fonctions dans un na
 
 | Problème | Action |
 | --- | --- |
-| Ancienne version affichée | Vérifier que l'adresse se termine par `index.14.html` ; recharger avec Ctrl+F5 ou Cmd+Shift+R. |
+| Ancienne version affichée | Ouvrir l'adresse principale du site et recharger avec Ctrl+F5 ou Cmd+Shift+R. |
 | Globe indisponible | Vérifier Internet, WebGL et l'accès aux CDN ; utiliser le bouton de nouvelle tentative. |
 | Images ou fiches incomplètes | Vérifier la connexion et réessayer ; certaines données dépendent de fournisseurs externes. |
 | Progression absente | Vérifier que le navigateur et l'origine (domaine, protocole, port) sont identiques et que le stockage local est autorisé. |
