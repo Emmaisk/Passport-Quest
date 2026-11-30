@@ -1,6 +1,6 @@
 # PassportQuest — Guide utilisateur
 
-[Accueil de la documentation](accueil.md) · [Technique](technique.md) · [Installation](installation.md) · [Jouer à la V14](https://emmaisk.github.io/Passport-Quest/index.14.html)
+[Accueil de la documentation](accueil.md) · [Technique](technique.md) · [Installation](installation.md) · [Jouer à la V14](https://emmaisk.github.io/Passport-Quest/)
 
 ## 1. Prendre en main le site
 
