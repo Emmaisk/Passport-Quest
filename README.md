@@ -4,7 +4,7 @@ Explore le monde. Défie tes connaissances.
 
 PassportQuest est un projet universitaire de programmation en master Humanités numériques : une application web éducative et interactive pour découvrir la géographie, l'histoire et la géopolitique.
 
-**[Jouer à PassportQuest — V14 finale](https://emmaisk.github.io/Passport-Quest/index.14.html)**
+**[Jouer à PassportQuest — V14 finale](https://emmaisk.github.io/Passport-Quest/)**
 
 ## Le projet
 
@@ -27,7 +27,8 @@ HTML, CSS et JavaScript natif ; Globe.gl pour la cartographie 3D, données Natur
 
 ## Versions
 
-- [index.14.html](index.14.html) : version finale.
+- [index.html](index.html) : version finale V14 et point d’entrée du site.
+- [index.14.html](index.14.html) : fichier numéroté de la V14.
 - Les fichiers numérotés précédents conservent les étapes du développement.
 
 Les crédits des ressources et les limites du projet sont détaillés dans la [documentation technique](technique.md).
