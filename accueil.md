@@ -2,7 +2,7 @@
 
 [README](README.md) · [Guide utilisateur](utilisateur.md) · [Documentation technique](technique.md) · [Installation](installation.md)
 
-**Version finale : V14 — [Accéder à PassportQuest](https://emmaisk.github.io/Passport-Quest/index.14.html)**
+**Version finale : V14 — [Accéder à PassportQuest](https://emmaisk.github.io/Passport-Quest/)**
 
 ## 1. Contexte et objectifs
 
