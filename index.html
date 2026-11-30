@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071221">
 <meta name="description" content="PassportQuest : explore le monde, reconnais les lieux célèbres et relève des défis de géographie, d’histoire et de géopolitique.">
-<title>PassportQuest — Version 8 · Explore le monde</title>
+<title>PassportQuest — Version 14 · Explore le monde</title>
 <link rel='preconnect' href='https://fonts.googleapis.com'>
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
 <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap' rel='stylesheet'>
@@ -358,6 +358,262 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
 .section{padding-bottom:190px}
 @media(max-width:760px){.section{padding-bottom:100px}}
 
+
+/* V9 — Atlas interactif, dans le style de la V8. */
+.atlas-layout{max-width:1280px;margin:0 auto;padding:38px 30px 64px}
+.atlas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.atlas-head h2{font:500 clamp(30px,4vw,48px)/1.2 'Playfair Display',Georgia,serif;margin:12px 0;color:#f3eee8}
+.atlas-head p,.atlas-panel p{color:#b6c7d3;line-height:1.65;font-size:14px;margin:8px 0}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,315px);gap:20px;align-items:start}
+.atlas-stage,.atlas-panel{border:1px solid #a4c4da38;border-radius:18px;background:#0c1d2d;box-shadow:0 18px 42px #0003;overflow:hidden}
+.atlas-stage{position:relative;min-width:0}
+#atlasGlobe{height:clamp(360px,61vh,600px);width:100%;background:radial-gradient(ellipse at center,#1b3448,#081421 76%);overflow:hidden;touch-action:none}
+#atlasGlobe canvas{display:block;max-width:100%}
+.atlas-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid #a4c4da26;font-size:11px;letter-spacing:.6px;color:#a9bfce;flex-wrap:wrap}
+.atlas-panel{padding:23px}
+.atlas-panel h3{font:500 26px/1.25 'Playfair Display',Georgia,serif;color:#f3eee8;margin:10px 0}
+.atlas-panel hr{border:0;border-top:1px solid #a4c4da30;margin:20px 0}
+.atlas-panel label{display:block;font-size:12px;color:#b7cedd;margin:12px 0 7px}
+.atlas-panel select{width:100%;padding:12px 10px;border-radius:10px;background:#10263a;color:#edf2f3;border:1px solid #acc9da55;font:inherit;font-size:13px}
+.atlas-panel button{width:100%;margin-top:12px}
+.atlas-loading{position:absolute;inset:0 0 50px;display:grid;place-content:center;text-align:center;padding:24px;color:#b9cddd;font-size:14px;pointer-events:none}
+.atlas-status{min-height:42px}.atlas-success{color:#8bd8b7!important}.atlas-wrong{color:#e8bc93!important}
+.atlas-source{font-size:11px!important;color:#8da9bd!important;margin-top:16px!important}
+.site-header nav{flex-wrap:wrap;justify-content:center}
+@media(max-width:800px){.atlas-grid{grid-template-columns:1fr}.atlas-layout{padding:28px 16px 50px}.atlas-head{align-items:flex-start;flex-direction:column}.atlas-head h2{font-size:34px}#atlasGlobe{height:clamp(310px,48vh,470px)}}
+@media(max-width:430px){.site-header .logo{font-size:16px;gap:5px}.site-header nav{gap:7px}.site-header nav button{font-size:10px;padding-inline:0}}
+
+
+/* V10 : destinations et noms masqués pendant les défis. */
+.region-layout{max-width:1160px;margin:0 auto;padding:42px 28px 70px}
+.region-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}
+.region-head h2{font:500 clamp(30px,4.5vw,48px)/1.25 'Playfair Display',Georgia,serif;margin:12px 0;color:#f3eee8}
+.region-head p{color:#b6c7d3;line-height:1.65;font-size:14px;margin:8px 0}
+.region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.region-card{color:#eaf0f2;border:1px solid #a5c3db38;border-radius:16px;background:linear-gradient(140deg,#142e43,#0c1d2e);padding:22px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:172px;transition:transform .2s,border-color .2s}
+.region-card:hover{transform:translateY(-3px);border-color:#d3b990}
+.region-card strong{font:500 26px/1.15 'Playfair Display',Georgia,serif}
+.region-card small{font-size:12px;color:#b9cbd7;line-height:1.6}
+.region-code{font-size:10px;letter-spacing:2px;color:#d3b990;font-weight:700}
+.region-go{margin-top:auto;color:#d3b990;font-size:12px}
+.region-world{width:100%;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;margin-bottom:18px;gap:8px 20px}
+.region-world .region-code,.region-world small{grid-column:1}
+.region-world .region-go{grid-column:2;grid-row:1/4;margin:auto}
+#atlasHoverLabel{position:absolute;top:15px;left:15px;z-index:5;pointer-events:none;color:#f3eee8;background:#081522e8;border:1px solid #a4c4da55;border-radius:9px;padding:8px 12px;font-size:12px}
+#atlasGlobe .scene-tooltip{display:none!important}
+@media(max-width:760px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.region-head{align-items:flex-start;flex-direction:column}.region-layout{padding:28px 16px 45px}.region-card{padding:16px;min-height:160px}.region-card strong{font-size:22px}}
+@media(max-width:390px){.region-grid{grid-template-columns:1fr}.region-world{display:flex;align-items:flex-start}.region-world .region-go{margin:0}}
+
+
+/* V11 : atlas documentaire et progression de localisation. */
+.atlas-layout{max-width:1380px}
+.atlas-head{margin-bottom:18px}
+.atlas-tabs{display:flex;gap:8px;padding:5px;width:fit-content;max-width:100%;border:1px solid #9dbbd533;background:#081827;border-radius:12px;margin-bottom:20px}
+.atlas-tabs button{border:1px solid transparent;border-radius:8px;color:#b6c7d3;background:transparent;padding:11px 18px;font-weight:600;font-size:13px}
+.atlas-tabs button[aria-pressed="true"]{color:#f4eee5;background:#18354c;border-color:#aec9dc44}
+.atlas-grid{grid-template-columns:minmax(0,1fr) minmax(280px,340px)}
+.atlas-panel{padding:20px}
+.atlas-panel .eyebrow{font-size:10px;letter-spacing:1.6px}
+.atlas-country-head{display:flex;gap:12px;align-items:center;margin:12px 0 6px}
+.atlas-country-head h3{margin:0;overflow-wrap:anywhere}
+.atlas-flag{font-size:29px;line-height:1;flex:none}
+.atlas-facts{margin:17px 0 0;padding:0}
+.atlas-facts div{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid #a4c4da20}
+.atlas-facts dt{color:#9fb7c8;font-size:12px}
+.atlas-facts dd{margin:0;color:#e9eef1;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.atlas-country-note{font-size:11px!important;color:#9cb1c0!important}
+.atlas-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.atlas-stat{padding:15px 16px;background:#0e2234;border:1px solid #a4c4da33;border-radius:12px}
+.atlas-stat span{display:block;color:#abc0cf;font-size:11px;margin-bottom:6px}
+.atlas-stat strong{font:500 25px/1.2 'Playfair Display',Georgia,serif;color:#e4c99d}
+.atlas-progress{margin:14px 0;height:6px;border-radius:10px;background:#a5c4da23;overflow:hidden}
+.atlas-progress>span{display:block;width:0;height:100%;background:#d3b990;transition:width .25s}
+.atlas-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:11px;color:#adc3d1}
+.atlas-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#d3b990}
+.atlas-legend i.neutral{background:#3d6e8e}
+.atlas-continent{margin-top:14px}
+.atlas-continent-top{display:flex;justify-content:space-between;gap:8px;color:#c3d4df;font-size:12px}
+.atlas-continent .atlas-progress{margin:7px 0 0;height:4px}
+.atlas-panel .atlas-text-button{background:none;border:0;color:#a7bac8;font-size:11px;padding:8px;text-decoration:underline;font-weight:400}
+.atlas-panel .atlas-text-button:hover{color:#f0e4d0}
+.atlas-panel button:disabled,.atlas-toolbar button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:800px){.atlas-grid{grid-template-columns:1fr}.atlas-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-tabs button{padding:10px 13px}.atlas-panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){.atlas-progress>span{transition:none}}
+
+
+/* V12 — Le passeport, carnet de voyage numérique. */
+.passport-layout{max-width:1200px;margin:0 auto;padding:42px 28px 78px}
+.passport-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}
+.passport-head h2{font:500 clamp(34px,5vw,54px)/1.2 'Playfair Display',Georgia,serif;color:#f3eee8;margin:12px 0}
+.passport-head p{font-size:14px;color:#b6c7d3;line-height:1.7;margin:0;max-width:650px}
+.passport-book{border:1px solid #bb9d6b70;background:linear-gradient(125deg,#102b41,#081826 65%);border-radius:17px;overflow:hidden;box-shadow:0 22px 65px #0005}
+.passport-cover{padding:29px 32px;border-bottom:1px solid #c6ae8044;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.passport-brand{font:500 clamp(25px,4vw,37px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:2px;color:#e2c99b;margin:8px 0}
+.passport-emblem{width:64px;height:64px;stroke:#d3b990;fill:none;stroke-width:1.1;flex:none}
+.passport-cover small{font-size:10px;letter-spacing:2px;color:#c8b99f}
+.passport-cover-right{text-align:right}
+.passport-cover-right strong{display:block;font:500 32px 'Playfair Display',Georgia,serif;color:#f4eee5}
+.passport-pages{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c4ae7f38}
+.passport-page{min-width:0;background:#0c2031;padding:28px}
+.passport-page h3,.passport-milestones h3{font:500 25px/1.3 'Playfair Display',Georgia,serif;color:#f1ede5;margin:8px 0}
+.passport-page p,.passport-milestones p{font-size:12px;color:#b5c7d4;line-height:1.65;margin:8px 0 20px}
+.stamps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.stamp-item{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;gap:7px}
+.stamp-seal{width:110px;height:110px;max-width:100%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:2px solid currentColor;outline:1px dashed currentColor;outline-offset:-7px;border-radius:50%;color:#7792a5;transform:rotate(-8deg);font-weight:600;padding:9px;opacity:.55}
+.stamp-seal.earned{color:#e1c596;opacity:1;background:radial-gradient(circle,#d3b99010,transparent 80%);box-shadow:0 0 20px #d3b99013}
+.stamp-seal .seal-code{font:500 28px/1 'Playfair Display',Georgia,serif;letter-spacing:2px}
+.stamp-seal .seal-type{font-size:8px;letter-spacing:1.5px}
+.stamp-seal .seal-state{font-size:9px;letter-spacing:.6px}
+.stamp-item h4{margin:5px 0 0;font-size:13px;font-weight:600;color:#e7edf0;overflow-wrap:anywhere}
+.stamp-item .stamp-caption{font-size:11px;color:#a6bdcd;line-height:1.45;min-height:29px}
+.stamp-item .stamp-date{font-size:10px;color:#b8a789}
+.passport-milestones{padding:26px 28px;border-top:1px solid #c4ae7f30}
+.passport-milestone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.passport-progress{height:5px;background:#a5c4da23;border-radius:10px;overflow:hidden;width:100%;max-width:180px}
+.passport-progress>span{display:block;height:100%;background:#d3b990}
+.passport-note{font-size:12px;line-height:1.65;color:#a7bccb;margin:20px 0}
+.passport-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.passport-reset{border:0;background:none;color:#a7bac8;text-decoration:underline;font-size:12px;padding:9px}
+.passport-reward{margin:15px 0;padding:14px;border:1px solid #d3b99066;border-radius:12px;background:#d3b9900b;color:#e2ca9f;font-size:14px;line-height:1.6}
+@media(max-width:760px){.passport-layout{padding:28px 16px 55px}.passport-head{align-items:flex-start;flex-direction:column}.passport-pages{grid-template-columns:1fr}.passport-page{padding:23px 16px}.passport-cover{padding:22px 18px}.passport-cover-right{text-align:left}.passport-milestones{padding:22px 16px}.passport-milestone-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stamp-seal{width:96px;height:96px}.stamp-seal .seal-code{font-size:23px}.site-header nav{gap:8px}.site-header nav button{font-size:11px}}
+@media(max-width:430px){.site-header{height:auto;min-height:69px;flex-wrap:wrap;padding-block:12px;justify-content:center}.site-header nav{width:100%;justify-content:center}.passport-milestone-grid{grid-template-columns:1fr}.passport-milestone-grid .stamp-item{margin-bottom:10px}}
+
+
+/* V13 — missions nationales et épreuve chronométrée. */
+.atlas-tabs{flex-wrap:wrap}
+.atlas-timer{font:500 49px/1.1 'Playfair Display',Georgia,serif;color:#e2c99b;font-variant-numeric:tabular-nums;margin:14px 0 8px}
+.atlas-timer.urgent{color:#ffb2ad}
+.atlas-clock-track{height:7px;background:#a5c4da23;border-radius:8px;overflow:hidden;margin-bottom:18px}
+.atlas-clock-track span{display:block;height:100%;width:100%;background:#d3b990;transition:width .2s}
+.atlas-chrono-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.atlas-chrono-stats .atlas-stat{padding:11px}
+.atlas-quiz-heading{font:500 24px/1.3 'Playfair Display',Georgia,serif;color:#f3eee8;margin:12px 0}
+.atlas-mini-options{display:grid;gap:8px;margin:12px 0}
+.atlas-mini-options button{margin:0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+.atlas-mini-options .correct{border-color:#73cfa3;background:#1e4c40;color:#d3f7e4}
+.atlas-mini-options .wrong{border-color:#df8b99;background:#4f2b39;color:#ffdade}
+.atlas-mini-feedback{min-height:32px;font-size:13px;line-height:1.5}
+.atlas-visa-label{color:#dec294!important}
+.passport-visas{padding:26px 28px;border-top:1px solid #c4ae7f30}
+.passport-visas h3{font:500 25px/1.3 'Playfair Display',Georgia,serif;color:#f1ede5;margin:8px 0}
+.passport-visas p{color:#b5c7d4;font-size:12px;line-height:1.65}
+.visa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:15px}
+.visa-card{border:1px solid #d3b99055;background:#142b3d;border-radius:9px;padding:13px;color:#e8dfd0;min-width:0}
+.visa-card strong{display:block;font:500 19px/1.2 'Playfair Display',Georgia,serif;overflow-wrap:anywhere}
+.visa-card span{display:block;font-size:10px;color:#b8cbd8;margin-top:8px}
+@media(max-width:760px){.atlas-tabs button{padding:9px 11px;font-size:12px}.passport-visas{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){.atlas-clock-track span{transition:none}}
+
+
+/* V14 — Direction éditoriale, photographie, carnet de voyage. */
+body{background:#091522;color:#f3f0eb}
+.site-header{background:#091522f5}
+.site-header nav button.active{color:#f0e1ca;border-bottom:2px solid #c8ab7b}
+#homeScreen .hero{min-height:450px;max-height:none;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:75px max(5vw,24px) 60px;isolation:isolate}
+#homeScreen .hero-globe{width:min(76vw,1000px);height:min(76vw,1000px);right:-12%;top:50%;opacity:.85;filter:brightness(1.13) saturate(.95)}
+#homeScreen .hero:before{background:linear-gradient(90deg,#091522 0%,#091522ed 26%,#09152265 65%,#09152212),linear-gradient(0deg,#091522,transparent 26%)}
+#homeScreen .hero-content{position:relative;z-index:1;align-items:flex-start;max-width:730px;text-align:left;margin:0}
+#homeScreen .hero h1{font-size:clamp(40px,5.1vw,75px);letter-spacing:-1.6px;line-height:1.1;margin:12px 0 18px;max-width:740px}
+#homeScreen .hero h1 span{color:#d5b987}
+#homeScreen .hero-kicker{font-size:10px;letter-spacing:2.4px;color:#b7c8d5;margin:0}
+#homeScreen .hero-description{font-size:15px;margin:0;max-width:560px;line-height:1.7}
+.home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#homeScreen .home-actions button{margin:0;padding:14px 20px;border-radius:9px;font-size:14px;display:inline-flex;align-items:center;gap:18px}
+#homeScreen .home-actions .primary{background:#d9bc8a;color:#14202a;border:1px solid #dec798}
+#homeScreen .home-actions .secondary{background:#0c1e2c99;border-color:#b2c5d36e}
+#homeScreen .section{padding-top:26px;padding-bottom:54px;max-width:1400px}
+#homeScreen .section-intro{margin:0 0 22px;text-align:left;max-width:none}
+#homeScreen .section-intro h2{font-size:clamp(25px,3.3vw,36px);margin:7px 0}
+#homeScreen .section-intro .subtitle{margin:0;font-size:13px}
+#homeScreen .modes{gap:16px}
+#homeScreen .mode{min-height:0;border-radius:13px;background:#0f2334;box-shadow:none}
+#homeScreen .mode-cover{height:150px}
+#homeScreen .mode-content{padding:18px;min-height:0}
+#homeScreen .mode-content h3{font-size:26px}
+#homeScreen .mode-content p{font-size:13px;line-height:1.6}
+#homeScreen .mode-action{color:#d9c49d}
+#homeScreen .mode-footnote{margin:15px 0 0}
+.home-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.home-feature{display:grid;grid-template-columns:minmax(120px,39%) 1fr;background:#102435;border:1px solid #a4c4da30;border-radius:14px;overflow:hidden;min-height:184px}
+.home-feature-visual{min-height:180px;display:grid;place-items:center;background:#0b1b2b;overflow:hidden}
+.home-feature-earth{background-image:linear-gradient(90deg,transparent,#0a192a36),url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Black_Marble_-_Africa%2C_Europe%2C_and_the_Middle_East_%288247962102%29.jpg/640px-Black_Marble_-_Africa%2C_Europe%2C_and_the_Middle_East_%288247962102%29.jpg'),var(--earth-image);background-position:center;background-size:cover}
+.home-feature-copy{padding:20px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center}
+.home-feature-copy h3{font:500 26px/1.2 'Playfair Display',Georgia,serif;margin:0 0 8px}
+.home-feature-copy p{font-size:13px;line-height:1.6;color:#b6c7d3;margin:0 0 14px}
+.home-feature-copy button{margin:0;font-size:12px;border-color:#c5ac7c;color:#e7d0a6}
+.pq-cover-art{width:100%;height:100%;border:1px solid #678094;border-radius:7px 14px 14px 7px;color:#d8bd89;background:repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(135deg,#172e43,#081522 70%);box-shadow:inset 8px 0 12px #0005,5px 5px 0 #c8bba6,8px 8px 0 #102333,0 18px 30px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:24px;text-align:center}
+.pq-cover-art strong{font:500 clamp(18px,3vw,33px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:.4px}
+.pq-cover-art small{font-size:10px;letter-spacing:2px}
+.pq-cover-art svg{width:42%;max-width:115px;stroke:currentColor;fill:none;stroke-width:1.1}
+.home-cover-mini{width:110px;height:147px;transform:rotate(-12deg);padding:10px;gap:9px}
+.home-cover-mini strong{font-size:13px}.home-cover-mini small{font-size:7px;letter-spacing:1px}
+.passport-layout{max-width:1120px}
+.passport-head{margin-bottom:24px}
+.passport-closed{display:grid;grid-template-columns:minmax(210px,310px) minmax(230px,360px);justify-content:center;align-items:center;gap:60px;min-height:410px;padding:25px}
+.passport-closed .pq-cover-art{height:365px;cursor:pointer;transition:transform .25s}
+.passport-closed .pq-cover-art:hover{transform:translateY(-5px) rotate(-2deg)}
+.passport-closed-copy h3{font:500 36px/1.2 'Playfair Display',Georgia,serif;margin:12px 0}
+.passport-closed-copy p{color:#aebfce;font-size:14px;line-height:1.7}
+.passport-closed-copy .primary{background:#d9bc8a;color:#14202a;padding:14px 20px}
+.passport-open{perspective:1600px}
+.passport-open.opening{animation:pqOpen .65s ease both;transform-origin:left center}
+@keyframes pqOpen{from{opacity:0;transform:rotateY(-65deg) scale(.91)}to{opacity:1;transform:rotateY(0) scale(1)}}
+.pq-book{position:relative;border-radius:14px;border:7px solid #172b3d;background:#eee6d8;color:#283747;box-shadow:0 20px 45px #0005;overflow:hidden}
+.pq-spread{display:grid;grid-template-columns:1fr 1fr;min-height:440px;background:linear-gradient(90deg,#f5efe3 0%,#efe6d6 48%,#d4c7b3 50%,#eee5d5 51%,#f5efe3 100%)}
+.pq-spread.turning{animation:pqTurn .32s ease both;transform-origin:center}
+@keyframes pqTurn{from{opacity:.35;transform:rotateY(-11deg)}to{opacity:1;transform:none}}
+.pq-page{padding:25px 24px 24px;min-width:0;position:relative}
+.pq-page:first-child{border-right:1px solid #c8b9a4}
+.pq-page .eyebrow{color:#7a694f;font-size:10px;letter-spacing:1.7px}
+.pq-page h3{font:500 28px/1.15 'Playfair Display',Georgia,serif;margin:10px 0;color:#283747}
+.pq-page p{color:#5a6570;font-size:12px;line-height:1.65;margin:8px 0 18px}
+.pq-page .stamps-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px}
+.pq-page .stamp-seal{color:#85919b;opacity:.46;width:91px;height:91px;padding:7px}
+.pq-page .stamp-seal.earned{color:#2d526c;opacity:1;background:none;box-shadow:none}
+.pq-page .stamp-item:nth-child(3n+2) .stamp-seal.earned{color:#8b4b46}
+.pq-page .stamp-item:nth-child(3n+3) .stamp-seal.earned{color:#46705c}
+.pq-page .stamp-seal .seal-code{font-size:24px}
+.pq-page .stamp-item h4{color:#344456;font-size:12px}
+.pq-page .stamp-caption{color:#65707b;font-size:10px;min-height:0}
+.pq-page .stamp-date{color:#80745e}
+.pq-page .passport-progress{background:#c7c2b9}
+.pq-page .passport-progress>span{background:#638295}
+.pq-page .passport-milestone-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pq-page .visa-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pq-page .visa-card{background:transparent;border:1px solid #51718988;outline:1px dashed #51718966;outline-offset:-4px;color:#36566d;padding:12px;transform:rotate(-2deg);text-align:center}
+.pq-page .visa-card:nth-child(even){transform:rotate(2deg);color:#8b4b46;border-color:#8b4b4688;outline-color:#8b4b4666}
+.pq-page .visa-card strong{font-size:17px}
+.pq-page .visa-card span{color:inherit;letter-spacing:.5px}
+.pq-page .visa-grid p{grid-column:1/-1}
+.pq-page .passport-reset{color:#596575}
+.pq-page .secondary{background:#e5dac9;color:#354352;border-color:#b7aa95}
+.pq-book-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin:17px 0;flex-wrap:wrap;color:#c5d1db;font-size:13px}
+.pq-book-nav button{border-radius:100px;padding:9px 17px;margin:0}
+.pq-book-nav button:disabled{opacity:.4;cursor:not-allowed}
+.pq-book-nav .passport-reset{padding:6px;font-size:11px}
+.pq-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pq-stat{padding:13px;background:#ffffff65;border:1px solid #c9bead;border-radius:8px}
+.pq-stat span{display:block;font-size:10px;color:#65707b}
+.pq-stat strong{font:500 27px 'Playfair Display',Georgia,serif;color:#334d61}
+.pq-region-stat{margin:11px 0;font-size:12px}
+.pq-region-stat div:first-child{display:flex;justify-content:space-between;gap:10px;color:#445363}
+.pq-region-track{height:5px;margin-top:5px;background:#cec8bc;border-radius:9px;overflow:hidden}
+.pq-region-track span{display:block;height:100%;background:#638295}
+.review-layout{max-width:1050px;margin:0 auto;padding:38px 25px 65px}
+.review-layout h2{font:500 clamp(30px,4vw,45px) 'Playfair Display',Georgia,serif;margin:10px 0}
+.review-layout p{color:#bacbd7;line-height:1.6;font-size:14px}
+.review-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}
+.review-card{background:#102435;border:1px solid #a4c4da35;border-radius:14px;padding:22px}
+.review-card h3{font:500 27px/1.25 'Playfair Display',Georgia,serif;margin:12px 0}
+.review-card .answer{margin:0;width:100%}
+.review-card .atlas-mini-options{margin-top:20px}
+.review-photo{width:100%;max-height:235px;object-fit:contain;border-radius:8px;background:#071522;margin:12px 0}
+.review-card .secondary{margin-top:10px}
+.review-clues{font-size:13px;line-height:1.6;color:#bacbd7;padding-left:20px}
+@media(max-width:850px){#homeScreen .hero{min-height:430px;padding:55px 25px}#homeScreen .hero-globe{width:690px;height:690px;right:-320px;opacity:.55}.home-features{grid-template-columns:1fr}.passport-closed{gap:26px;padding:15px;grid-template-columns:220px 1fr}.passport-closed .pq-cover-art{height:290px}.pq-spread{grid-template-columns:1fr;background:#f2eadd}.pq-page:first-child{border-right:0;border-bottom:1px solid #c8b9a4}.review-grid{grid-template-columns:1fr}}
+@media(max-width:760px){#homeScreen .modes{grid-template-columns:1fr;max-width:none}#homeScreen .hero h1{font-size:clamp(38px,8vw,56px)}#homeScreen .section{padding:24px 16px 45px}.home-feature-copy h3{font-size:22px}.home-feature-copy{padding:15px}.passport-closed{display:flex;flex-direction:column;min-height:0;text-align:center;gap:25px}.passport-closed .pq-cover-art{width:215px;height:285px}.passport-closed-copy h3{font-size:29px}.pq-page{padding:20px 15px}.pq-page .stamp-seal{width:82px;height:82px}.pq-page .stamp-seal .seal-code{font-size:21px}.pq-page .stamp-seal .seal-type,.pq-page .stamp-seal .seal-state{font-size:7px}.review-layout{padding:25px 16px 45px}}
+@media(prefers-reduced-motion:reduce){.passport-open.opening,.pq-spread.turning{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -366,28 +622,25 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M5 22h34M22 5c-10 9-10 25 0 34M22 5c10 9 10 25 0 34M9 13h26M9 31h26"/></svg>
     <span class="logo-words">Passport<span>Quest</span></span>
   </button>
-  <nav aria-label="Navigation principale"><button id="navHome" type="button">Accueil</button><button id="navModes" type="button">Les modes</button></nav>
-  <span class="version">VERSION 8.0</span>
+  <nav aria-label="Navigation principale"><button id="navHome" type="button">Accueil</button><button id="navModes" type="button">Les modes</button><button id="navAtlas" type="button">Explorer</button><button id="navPassport" type="button">Mon passeport</button></nav>
+  <span class="version">VERSION 14.0</span>
 </header>
 
 <div id="homeScreen">
   <main class="hero" id="accueil" aria-labelledby="heroTitle">
     <div class="hero-globe" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-ornament" aria-hidden="true">✧</span>
       <p class="eyebrow hero-kicker">EXPLORER · DÉCOUVRIR · COMPRENDRE</p>
-      <h1 id="heroTitle">Passport<span>Quest</span></h1>
-      <p class="hero-lead">Pars à la découverte du monde<br>et teste tes connaissances !</p>
-      <p class="hero-description">Pays fascinants, lieux emblématiques et grands moments de l'histoire : relève des défis, aiguise ton intuition et découvre jusqu'où tes connaissances peuvent t'emmener.</p>
-      <button class="primary hero-cta" id="heroStart" type="button">Commencer à jouer <span aria-hidden="true">→</span></button>
+      <h1 id="heroTitle">Explore le monde et teste tes <span>connaissances !</span></h1>
+      <p class="hero-description">Un voyage à travers les pays, les cultures et les grands moments de l’histoire. Relève des défis, découvre de nouveaux horizons et complète ton passeport.</p>
+      <div class="home-actions"><button class="primary" id="heroStart" type="button">Commencer à jouer <span aria-hidden="true">→</span></button><button class="secondary" id="heroExplore" type="button">Explorer le monde <span aria-hidden="true">↗</span></button></div>
     </div>
-    <span class="hero-bottom-label" aria-hidden="true">LE MONDE N'ATTEND QUE TOI <span>↓</span></span>
   </main>
   <section class="section" id="modes" aria-labelledby="modesTitle">
     <div class="section-intro">
-      <div class="eyebrow">01 / TES EXPLORATIONS</div>
-      <h2 id="modesTitle">À chaque défi, un nouveau regard sur le monde.</h2>
-      <p class="subtitle">Trois façons de voyager par la connaissance. Choisis ton univers, sélectionne un niveau et lance ta partie.</p>
+      <div class="eyebrow">LES MODES DE JEU</div>
+      <h2 id="modesTitle">À toi de jouer.</h2>
+      <p class="subtitle">Trois univers, trois niveaux de difficulté.</p>
     </div>
     <div class="modes">
       <article class="mode" aria-labelledby="geoTitle">
@@ -418,7 +671,10 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
         </div>
       </article>
     </div>
-    <p class="mode-footnote">De l'intuition à l'expertise : trois niveaux de difficulté dans chaque mode.</p>
+    <div class="home-features">
+  <article class="home-feature"><div class="home-feature-visual home-feature-earth" aria-hidden="true"></div><div class="home-feature-copy"><h3>Explorer le globe</h3><p>Découvre les pays, complète la carte et relève le défi chrono.</p><button class="secondary" id="homeExplore" type="button">Explorer maintenant →</button></div></article>
+  <article class="home-feature"><div class="home-feature-visual" aria-hidden="true"><div class="pq-cover-art home-cover-mini"><strong>PassportQuest</strong><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><ellipse cx="50" cy="50" rx="19" ry="42"/><path d="M8 50h84M16 28h68M16 72h68M50 8v84"/></svg><small>PASSEPORT</small></div></div><div class="home-feature-copy"><h3>Mon passeport</h3><p>Collectionne tes tampons, tes visas et suis tes progrès.</p><button class="secondary" id="homePassport" type="button">Ouvrir mon passeport →</button></div></article>
+ </div>
   </section>
 </div>
 
@@ -531,10 +787,13 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
 <section class="center-screen" id="resultScreen" hidden>
   <div class="big-icon">🏆</div><div class="eyebrow">PARTIE TERMINÉE</div>
   <h2>Bravo, explorateur !</h2><div id="finalScore" class="final-score">0 / 10</div>
-  <p id="resultMessage"></p>
+  <p id="resultMessage"></p><div class="passport-reward" id="passportReward" hidden></div>
   <div class="actions">
+    <button class="secondary" id="resultReview" type="button">Réviser mes erreurs</button>
     <button class="primary" id="restartButton">🔄 Rejouer</button>
     <button class="secondary" id="changeDifficulty">Changer de niveau</button>
+    <button class="secondary" id="changeRegion" hidden>Changer de destination</button>
+    <button class="secondary" id="resultPassport" type="button" hidden>Voir mon passeport</button>
     <button class="secondary" id="changePhotoCategory" hidden>Changer d'univers photo</button>
     <button class="secondary" id="backHome">Retour à l'accueil</button>
   </div>
@@ -548,10 +807,118 @@ footer{background:#06101d;border-top:1px solid #b1c9df1e;line-height:1.7;color:#
     <button class="secondary" id="errorHome">Retour à l'accueil</button>
   </div>
 </section>
-<footer>PassportQuest © 2026 — Projet étudiant — Version 8 · Images des quiz : Wikimedia Commons · Terre de nuit : NASA Earth Observatory · Visuels de modes : Wikimedia Commons / Unsplash</footer>
+
+<!-- V9 : exploration indépendante des trois modes de quiz. -->
+
+<section id="atlasScreen" class="atlas-layout" hidden>
+ <div class="atlas-head"><div><span class="eyebrow">ATLAS INTERACTIF / EXPLORATION</span>
+ <h2>Le monde à portée de main.</h2><p>Découvre les pays ou relève le défi : retrouve chaque territoire pour compléter ton globe.</p></div>
+ <button class="secondary" id="atlasBack" type="button">← Retour aux quiz</button></div>
+ <div class="atlas-tabs" role="group" aria-label="Mode de l’atlas">
+  <button id="atlasFreeTab" type="button" aria-pressed="true">Exploration libre</button>
+  <button id="atlasGameTab" type="button" aria-pressed="false">Défi du globe</button>
+  <button id="atlasChronoTab" type="button" aria-pressed="false">Défi chrono</button>
+ </div>
+ <div class="atlas-stats" id="atlasStats" hidden>
+  <div class="atlas-stat"><span>Territoires trouvés</span><strong id="atlasFound">0 / —</strong></div>
+  <div class="atlas-stat"><span>Globe complété</span><strong id="atlasPercent">0 %</strong></div>
+  <div class="atlas-stat"><span>Réussite des clics</span><strong id="atlasAccuracy">—</strong></div>
+  <div class="atlas-stat"><span>Série de bonnes réponses</span><strong id="atlasStreak">0</strong></div>
+ </div>
+ <div class="atlas-grid">
+  <div class="atlas-stage"><div id="atlasGlobe" aria-label="Globe terrestre interactif"></div><span id="atlasHoverLabel" hidden aria-hidden="true"></span>
+   <div id="atlasLoading" class="atlas-loading" aria-live="polite">Chargement de l’atlas…</div>
+   <div class="atlas-toolbar"><span>GLISSER POUR TOURNER · MOLETTE POUR ZOOMER</span><button class="secondary" id="atlasReset" type="button" disabled>Recentrer</button>
+    <div class="atlas-legend"><span><i></i>Validé</span><span><i class="neutral"></i>À découvrir</span></div></div>
+  </div>
+  <aside class="atlas-panel">
+   <div id="atlasFreePanel">
+    <span class="eyebrow">01 / EXPLORATION LIBRE</span>
+    <div class="atlas-country-head"><span class="atlas-flag" id="atlasFlag" aria-hidden="true"></span><h3 id="atlasName">Choisis un pays</h3></div>
+    <p id="atlasDetail">Clique sur un territoire ou sélectionne-le dans la liste pour ouvrir sa fiche.</p>
+    <label for="atlasSelect">Rechercher un territoire</label><select id="atlasSelect" disabled><option value="">Sélectionner un pays</option></select>
+    <dl class="atlas-facts" id="atlasFacts" hidden></dl>
+    <p class="atlas-country-note" id="atlasDataNote"></p>
+    <button class="primary" id="atlasMiniStart" type="button" hidden disabled>Tester mes connaissances →</button>
+    <p id="atlasMiniNote" class="atlas-country-note"></p>
+   </div>
+   <div id="atlasGamePanel" hidden>
+    <span class="eyebrow">02 / CONQUÊTE DU GLOBE</span>
+    <h3 id="atlasTarget">À toi de jouer.</h3>
+    <p id="atlasStatus" class="atlas-status" aria-live="polite">Retrouve les territoires sur le globe pour les colorer en doré.</p>
+    <button class="primary" id="atlasChallenge" type="button" disabled>Commencer →</button>
+    <button class="secondary" id="atlasSkip" type="button" hidden>Passer ce territoire</button>
+    <div class="atlas-progress" role="progressbar" id="atlasOverall" aria-label="Progression du globe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="atlasOverallFill"></span></div>
+    <hr><span class="eyebrow">MES EXPLORATIONS</span>
+    <div id="atlasContinents"></div>
+    <button class="atlas-text-button" id="atlasClear" type="button">Réinitialiser ma progression</button>
+    <p id="atlasSaveNote" class="atlas-country-note">Progression enregistrée sur cet appareil.</p>
+   </div>
+
+   <div id="atlasMiniPanel" hidden>
+    <span class="eyebrow">MISSION NATIONALE / MINI-QUIZ</span>
+    <h3 id="atlasMiniName">Destination</h3>
+    <p id="atlasMiniCounter"></p>
+    <div class="atlas-progress"><span id="atlasMiniProgress"></span></div>
+    <h4 class="atlas-quiz-heading" id="atlasMiniQuestion"></h4>
+    <div class="atlas-mini-options" id="atlasMiniOptions"></div>
+    <p class="atlas-mini-feedback" id="atlasMiniFeedback" aria-live="polite"></p>
+    <button class="primary" id="atlasMiniNext" type="button" hidden>Question suivante →</button>
+    <button class="secondary" id="atlasMiniBack" type="button">Retour à la fiche</button>
+   </div>
+   <div id="atlasChronoPanel" hidden>
+    <span class="eyebrow">03 / CONTRE LA MONTRE</span>
+    <h3 id="atlasChronoTitle">2 minutes pour explorer</h3>
+    <div id="atlasTime" class="atlas-timer" role="timer">02:00</div>
+    <div class="atlas-clock-track"><span id="atlasTimeFill"></span></div>
+    <div class="atlas-chrono-stats"><div class="atlas-stat"><span>Score</span><strong id="atlasChronoScore">0</strong></div><div class="atlas-stat"><span>Record personnel</span><strong id="atlasChronoBest">0</strong></div></div>
+    <p id="atlasChronoStatus" class="atlas-status" aria-live="polite">Retrouve le plus de pays possible. Chaque bonne réponse rapporte un point ; le territoire suivant apparaît automatiquement.</p>
+    <button class="primary" id="atlasChronoStart" type="button" disabled>Lancer le chrono →</button>
+    <button class="secondary" id="atlasChronoSkip" type="button" hidden>Passer ce pays</button>
+    <button class="atlas-text-button" id="atlasChronoStop" type="button" hidden>Abandonner la partie</button>
+    <p class="atlas-country-note">Les noms sont masqués. Les résultats de ce mode ne modifient pas ta conquête permanente. Seules les parties terminées enregistrent un record.</p>
+   </div>
+   <div id="atlasReviewPanel" hidden><span class="eyebrow">RÉVISION / LOCALISATION</span><h3 id="atlasReviewTitle">Pays à revoir</h3><p id="atlasReviewStatus" aria-live="polite"></p><button class="primary" id="atlasReviewNext" type="button" disabled>Commencer →</button><button class="secondary" id="atlasReviewBack" type="button">Retour au carnet</button></div>
+   <button class="secondary" id="atlasRetry" type="button" hidden>Réessayer le chargement</button>
+   <p class="atlas-source">Frontières : Natural Earth, via Globe.gl (1:110 M). Données pays : <a href="https://mledoze.github.io/countries/" target="_blank" rel="noopener noreferrer">Countries</a> ; population estimée : Natural Earth. Les frontières sont simplifiées et ne constituent pas une prise de position sur les territoires contestés.</p>
+  </aside>
+ </div>
+</section>
+
+<section id="regionScreen" class="region-layout" hidden>
+ <div class="region-head"><div><span class="eyebrow">QUIZ DU MONDE / DESTINATIONS</span><h2>Choisis ton prochain voyage.</h2><p>Pars autour du monde ou concentre-toi sur une région. Chaque destination propose trois niveaux.</p></div><button class="secondary" id="regionBack" type="button">← Retour aux modes</button></div>
+ <button class="region-card region-world" type="button" data-region="world"><span class="region-code">00 / TOUR DU MONDE</span><strong>Le monde entier</strong><small>Notre quiz classique : 10 questions pour chaque difficulté.</small><span class="region-go">Choisir →</span></button>
+ <div id="regionGrid" class="region-grid"></div>
+ <p class="mode-footnote">Six destinations régionales · 5 questions par niveau · L’Amérique du Nord inclut ici l’Amérique centrale et les Caraïbes.</p>
+</section>
+
+
+<section id="passportScreen" class="passport-layout" hidden>
+ <div class="passport-head"><div><span class="eyebrow">COLLECTION PERSONNELLE</span><h2>Mon passeport.</h2><p>Ton carnet de voyage, tes découvertes et ta progression.</p></div><button class="secondary" id="passportBack" type="button">← Retour aux modes</button></div>
+ <div id="passportClosed" class="passport-closed">
+  <button class="pq-cover-art" id="passportCoverClick" type="button" aria-label="Ouvrir mon passeport"><strong>PassportQuest</strong><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><ellipse cx="50" cy="50" rx="19" ry="42"/><path d="M8 50h84M16 28h68M16 72h68M50 8v84"/></svg><small>PASSEPORT</small><small>DOCUMENT D’EXPLORATION</small></button>
+  <div class="passport-closed-copy"><span class="eyebrow">TON VOYAGE CONTINUE</span><h3>Chaque découverte compte.</h3><p><strong id="passportTotal">0 / 15</strong> tampons obtenus · <strong id="passportClosedVisas">0</strong> visas.</p><button class="primary" id="passportOpen" type="button">Ouvrir mon passeport →</button></div>
+ </div>
+ <div id="passportOpenView" class="passport-open" hidden>
+  <div class="pq-book">
+   <div class="pq-spread" data-spread="0"><div class="pq-page"><span class="eyebrow">01 / CONNAISSANCES</span><h3>Mes tampons de quiz</h3><p>Obtiens au moins 80 % dans un quiz régional.</p><div class="stamps-grid" id="passportQuizStamps"></div></div><div class="pq-page"><span class="eyebrow">02 / LOCALISATION</span><h3>Mes terres explorées</h3><p>Retrouve tous les territoires proposés d’un continent.</p><div class="stamps-grid" id="passportGlobeStamps"></div></div></div>
+   <div class="pq-spread" data-spread="1" hidden><div class="pq-page"><span class="eyebrow">03 / VISAS NATIONAUX</span><h3>Mes destinations <span id="passportVisaCount">0</span></h3><p>Réussis les mini-quiz par pays pour collectionner les visas.</p><div class="visa-grid" id="passportVisas"></div></div><div class="pq-page"><span class="eyebrow">MON CARNET DE VOYAGE</span><h3>De nouvelles escales</h3><p>Chaque visa est une preuve de tes connaissances. Ils restent distincts des quinze tampons principaux.</p><div class="visa-grid" id="passportVisasRight"></div><div class="pq-book-nav"><button class="secondary" id="visaPrev" type="button">←</button><span id="visaPageNumber"></span><button class="secondary" id="visaNext" type="button">→</button></div><button class="secondary" id="passportExplore" type="button">Découvrir un pays →</button></div></div>
+   <div class="pq-spread" data-spread="2" hidden><div class="pq-page"><span class="eyebrow">04 / DISTINCTIONS</span><h3>Les grandes étapes</h3><p>Atteins les objectifs de la conquête du globe.</p><div class="passport-milestone-grid" id="passportMilestones"></div></div><div class="pq-page"><span class="eyebrow">OBJECTIFS</span><h3>À ton rythme.</h3><p>Explore les continents, améliore tes tampons de quiz et complète ton atlas.</p><button class="secondary" id="passportPlay" type="button">Jouer à un quiz régional →</button><p><button class="passport-reset" id="passportReset" type="button">Effacer mes tampons de quiz</button></p></div></div>
+   <div class="pq-spread" data-spread="3" hidden><div class="pq-page"><span class="eyebrow">05 / CARNET DE BORD</span><h3>Mon parcours</h3><p>Statistiques de quiz enregistrées depuis la V14.</p><div class="pq-stats-grid" id="passportStats"></div><p id="passportReviewSummary"></p><button class="secondary" id="passportReview" type="button">Réviser mes erreurs →</button></div><div class="pq-page"><span class="eyebrow">MES PERFORMANCES</span><h3>Par continent</h3><p>Taux de bonnes réponses aux quiz régionaux et nationaux.</p><div id="passportRegionStats"></div></div></div>
+  </div>
+  <div class="pq-book-nav"><button class="secondary" id="passportPrev" type="button">← Précédent</button><span id="passportPageNumber" aria-live="polite">1 / 4</span><button class="secondary" id="passportNext" type="button">Suivant →</button><button class="passport-reset" id="passportClose" type="button">Fermer le passeport</button></div>
+ </div>
+ <p class="passport-note" id="passportNote" aria-live="polite"></p>
+</section>
+<section id="reviewScreen" class="review-layout" hidden>
+ <div class="passport-head"><div><span class="eyebrow">CARNET DE RÉVISION</span><h2>Apprendre de ses erreurs.</h2><p>Retrouve les questions manquées et les pays à revoir.</p></div><button class="secondary" id="reviewBack" type="button">← Mon passeport</button></div>
+ <div class="review-grid"><aside class="review-card"><span class="eyebrow">À RETRAVAILLER</span><h3 id="reviewCount">0 question</h3><p id="reviewGeoCount">0 pays à revoir</p><button class="primary" id="reviewStart" type="button">Réviser les questions →</button><button class="secondary" id="reviewGlobe" type="button">Réviser les pays →</button><p>Une bonne réponse retire l’erreur de ton carnet. Les révisions ne changent pas tes scores ni tes tampons.</p></aside>
+ <article class="review-card"><span class="eyebrow" id="reviewCounter">RÉVISION PERSONNALISÉE</span><h3 id="reviewQuestion">Prêt pour une nouvelle escale ?</h3><img class="review-photo" id="reviewPhoto" alt="Image de la question à réviser" hidden><p id="reviewCredit" hidden></p><ol class="review-clues" id="reviewClues" hidden></ol><p id="reviewPrevious"></p><div id="reviewOptions" class="atlas-mini-options"></div><p id="reviewFeedback" aria-live="polite"></p><button class="primary" id="reviewNext" type="button" hidden>Question suivante →</button></article></div>
+</section>
+<footer>PassportQuest © 2026 — Projet étudiant — Version 14 · Images des quiz : Wikimedia Commons · Terre de nuit : NASA Earth Observatory · Visuels de modes : Wikimedia Commons / Unsplash</footer>
 
 <script>
-// PASSPORTQUEST V8 : REFONTE VISUELLE (FONCTIONNALITÉS V7 CONSERVÉES)
+// PASSPORTQUEST V14 : VERSION FINALE, CARNET DE BORD ET RÉVISIONS
 
 const geoQuestions = [
   {category:"GÉOPOLITIQUE",question:"Dans quelle ville se trouve le siège principal de l'ONU ?",answers:["Genève","New York","Vienne","Bruxelles"],correct:1,explanation:"Le siège principal de l'ONU se trouve à New York, aux États-Unis."},
@@ -821,8 +1188,36 @@ const mysteryExpertQuestions = [
 
 const LEVEL_LABELS={facile:"Facile",intermediaire:"Intermédiaire",expert:"Expert"};
 const MODE_LABELS={geo:"Quiz du monde",photo:"Images mystères",mystery:"Pays mystère"};
+// V10 : banques régionales ; réponses mélangées à chaque partie.
+const REGION_DATA=[["europe","Europe","Capitales, frontières et histoire européenne.","EU",[["Quelle est la capitale de l’Espagne ?","Madrid","Lisbonne","Rome","Athènes","Madrid est la capitale espagnole."],["Dans quel pays se trouve Amsterdam ?","Pays-Bas","Belgique","Danemark","Autriche","Amsterdam est la capitale des Pays-Bas."],["Quel pays a la forme d’une botte ?","Italie","Grèce","Portugal","Irlande","La péninsule italienne évoque une botte."],["Quelle mer borde Marseille ?","Méditerranée","Baltique","Mer Noire","Mer Caspienne","Marseille est un port méditerranéen."],["Quelle est la capitale de la Norvège ?","Oslo","Stockholm","Helsinki","Copenhague","Oslo se trouve au sud-est de la Norvège."]],[["Quel fleuve traverse Budapest ?","Danube","Rhin","Elbe","Tage","Le Danube traverse la capitale hongroise."],["Quel pays partage une frontière terrestre avec le Portugal ?","Espagne","Italie","France","Belgique","L’Espagne est le seul voisin terrestre du Portugal."],["En quelle année le traité de Maastricht est-il entré en vigueur ?","1993","1986","2004","2010","Il a institué l’Union européenne en 1993."],["Dans quelle ville siège la Cour européenne des droits de l’homme ?","Strasbourg","Bruxelles","Genève","Luxembourg","La Cour siège à Strasbourg."],["Dans quel pays se trouve la Transylvanie ?","Roumanie","Bulgarie","Slovaquie","Croatie","La Transylvanie est une région historique roumaine."]],[["Quel traité de 1957 a institué la CEE ?","Traité de Rome","Traité de Nice","Traité d’Amsterdam","Traité de Lisbonne","La Communauté économique européenne a été instituée par le traité de Rome."],["Quel détroit sépare Copenhague et Malmö ?","Øresund","Bosphore","Gibraltar","Pas de Calais","L’Øresund sépare le Danemark et la Suède."],["Quelle est la capitale du Monténégro ?","Podgorica","Tirana","Skopje","Sarajevo","Podgorica est la capitale monténégrine."],["Quelle union regroupe Belgique, Pays-Bas et Luxembourg ?","Benelux","AELE","Conseil nordique","Union de la Baltique","Le nom Benelux associe les trois pays."],["Quel État est né en 1993 de la séparation de la Tchécoslovaquie, avec la République tchèque ?","Slovaquie","Slovénie","Croatie","Hongrie","La Tchécoslovaquie a été dissoute pacifiquement en deux États."]]],["asie","Asie","Des archipels aux grandes puissances asiatiques.","AS",[["Quelle est la capitale du Japon ?","Tokyo","Séoul","Pékin","Bangkok","Tokyo est la capitale japonaise."],["Dans quel pays se trouve le Taj Mahal ?","Inde","Pakistan","Chine","Népal","Le Taj Mahal se trouve à Agra."],["Quel pays a pour capitale Séoul ?","Corée du Sud","Japon","Vietnam","Thaïlande","Séoul est la capitale sud-coréenne."],["Dans quel pays se trouve la Grande Muraille ?","Chine","Mongolie","Inde","Japon","La Grande Muraille est un ensemble de fortifications chinoises."],["Quelle est la capitale de la Thaïlande ?","Bangkok","Hanoï","Manille","Phnom Penh","Bangkok est la capitale thaïlandaise."]],[["Quel pays est enclavé entre la Russie et la Chine ?","Mongolie","Japon","Laos","Cambodge","La Mongolie est entourée par ces deux pays."],["Dans quel pays se trouve Angkor Wat ?","Cambodge","Laos","Myanmar","Vietnam","Angkor Wat se situe près de Siem Reap."],["Quel fleuve traverse Bagdad ?","Tigre","Jourdain","Indus","Mékong","Bagdad est située sur le Tigre."],["Quelle organisation régionale a été fondée à Bangkok en 1967 ?","ASEAN","Union africaine","MERCOSUR","Conseil de l’Europe","L’ASEAN rassemble des États d’Asie du Sud-Est."],["Quelle est la capitale du Népal ?","Katmandou","Thimphou","Dacca","Islamabad","Katmandou est la capitale népalaise."]],[["Quel détroit se situe entre la péninsule malaise et Sumatra ?","Malacca","Ormuz","Béring","Bab-el-Mandeb","Malacca est un passage maritime majeur d’Asie du Sud-Est."],["Quel pays a pour capitale Bichkek ?","Kirghizistan","Tadjikistan","Ouzbékistan","Turkménistan","Bichkek est la capitale kirghize."],["En quelle année l’Inde est-elle devenue indépendante du Royaume-Uni ?","1947","1935","1956","1965","L’Inde a obtenu son indépendance en 1947."],["Quelle ville accueillait la conférence afro-asiatique de 1955 ?","Bandung","Jakarta","Manille","Colombo","Cette conférence s’est tenue à Bandung, en Indonésie."],["Sur quel plateau se situe Lhassa ?","Plateau tibétain","Plateau du Deccan","Plateau iranien","Plateau anatolien","Lhassa se situe sur le plateau tibétain."]]],["afrique","Afrique","États, paysages et histoire du continent.","AF",[["Dans quel pays se trouvent les pyramides de Gizeh ?","Égypte","Maroc","Tunisie","Algérie","Les pyramides de Gizeh se trouvent près du Caire."],["Quelle est la capitale du Sénégal ?","Dakar","Bamako","Accra","Conakry","Dakar est la capitale sénégalaise."],["Quel désert couvre une grande partie de l’Afrique du Nord ?","Sahara","Gobi","Atacama","Kalahari","Le Sahara s’étend sur plusieurs pays d’Afrique du Nord."],["Dans quel pays se trouve Marrakech ?","Maroc","Tunisie","Algérie","Égypte","Marrakech est une ville marocaine."],["Quelle grande île se trouve à l’est du Mozambique ?","Madagascar","Islande","Sicile","Sri Lanka","Madagascar se situe dans l’océan Indien."]],[["Dans quel pays se trouve le Kilimandjaro ?","Tanzanie","Kenya","Éthiopie","Ouganda","Le sommet se trouve en Tanzanie."],["Quelle est la capitale du Ghana ?","Accra","Lomé","Abuja","Banjul","Accra est la capitale ghanéenne."],["Quel pays entoure entièrement le Lesotho ?","Afrique du Sud","Botswana","Namibie","Zimbabwe","Le Lesotho est enclavé dans l’Afrique du Sud."],["Dans quelle ville siège l’Union africaine ?","Addis-Abeba","Nairobi","Le Caire","Rabat","Le siège de l’Union africaine se trouve en Éthiopie."],["Quel pays est le plus vaste d’Afrique par superficie ?","Algérie","Soudan","Libye","Tchad","L’Algérie est le plus vaste pays africain."]],[["Quel pays était appelé Haute-Volta avant 1984 ?","Burkina Faso","Bénin","Mali","Niger","La Haute-Volta a été renommée Burkina Faso en 1984."],["Quel détroit sépare Djibouti et le Yémen ?","Bab-el-Mandeb","Malacca","Ormuz","Béring","Il relie la mer Rouge au golfe d’Aden."],["Quelle est la capitale de la Mauritanie ?","Nouakchott","Niamey","N’Djamena","Bissau","Nouakchott est la capitale mauritanienne."],["En quelle année l’Organisation de l’unité africaine a-t-elle été fondée ?","1963","1945","1979","1994","L’OUA a été fondée en 1963."],["Dans quel pays se trouve Tombouctou ?","Mali","Sénégal","Guinée","Burkina Faso","Tombouctou est une ville historique du Mali."]]],["nord","Amérique du Nord","Du Canada à l’Amérique centrale et aux Caraïbes.","NA",[["Quelle est la capitale du Canada ?","Ottawa","Toronto","Montréal","Vancouver","Ottawa est la capitale fédérale canadienne."],["Dans quel pays se trouve la Statue de la Liberté ?","États-Unis","Canada","Mexique","Cuba","Elle se trouve à New York."],["Quelle est la capitale du Mexique ?","Mexico","Guadalajara","Monterrey","Puebla","Mexico est la capitale mexicaine."],["Quelle est la capitale de Cuba ?","La Havane","Kingston","Nassau","Saint-Domingue","La Havane est la capitale cubaine."],["Quel océan borde la Californie ?","Pacifique","Atlantique","Indien","Arctique","La Californie est sur la côte pacifique."]],[["Quel canal relie l’Atlantique et le Pacifique en Amérique centrale ?","Panama","Suez","Kiel","Corinthe","Il traverse l’isthme de Panama."],["Quelle province canadienne a pour capitale la ville de Québec ?","Québec","Ontario","Alberta","Manitoba","La ville de Québec est la capitale de la province du même nom."],["Quels pays partagent l’île d’Hispaniola ?","Haïti et République dominicaine","Cuba et Jamaïque","Belize et Guatemala","Costa Rica et Panama","Hispaniola est partagée entre ces deux États."],["En quelle année les États-Unis ont-ils déclaré leur indépendance ?","1776","1789","1812","1865","La Déclaration d’indépendance a été adoptée en 1776."],["Quelle est la capitale du Costa Rica ?","San José","Panama","Managua","Tegucigalpa","San José est la capitale costaricienne."]],[["Quel pays caribéen a proclamé son indépendance en 1804 ?","Haïti","Jamaïque","Cuba","Barbade","Haïti est devenue indépendante en 1804."],["Quelle puissance a cédé la Louisiane aux États-Unis en 1803 ?","France","Espagne","Royaume-Uni","Portugal","L’achat de la Louisiane a été conclu entre la France et les États-Unis."],["Quelle est la capitale du Belize ?","Belmopan","Belize City","San Salvador","Managua","Belmopan est la capitale du Belize."],["Quel détroit sépare l’Alaska de l’Asie ?","Béring","Davis","Hudson","Malacca","Le détroit de Béring sépare l’Alaska et la Russie."],["En quelle année l’ACEUM, successeur de l’ALENA, est-il entré en vigueur ?","2020","1994","2008","2016","L’accord Canada–États-Unis–Mexique est entré en vigueur en juillet 2020."]]],["sud","Amérique du Sud","Des Andes à l’Amazonie.","SA",[["Quelle est la langue officielle du Brésil ?","Portugais","Espagnol","Français","Italien","Le portugais est la langue officielle brésilienne."],["Quelle est la capitale de l’Argentine ?","Buenos Aires","Lima","Santiago","Quito","Buenos Aires est la capitale argentine."],["Dans quel pays se trouve le Machu Picchu ?","Pérou","Bolivie","Chili","Équateur","Le Machu Picchu est un site inca du Pérou."],["Quel pays est le plus vaste d’Amérique du Sud ?","Brésil","Argentine","Colombie","Pérou","Le Brésil est le plus vaste pays du continent."],["Quelle chaîne montagneuse longe l’ouest du continent ?","Andes","Alpes","Himalaya","Atlas","Les Andes traversent plusieurs pays sud-américains."]],[["Quel pays a pour capitale Montevideo ?","Uruguay","Paraguay","Chili","Équateur","Montevideo est la capitale uruguayenne."],["Quel pays possède les îles Galápagos ?","Équateur","Pérou","Chili","Colombie","L’archipel des Galápagos appartient à l’Équateur."],["Quel désert se situe principalement dans le nord du Chili ?","Atacama","Sahara","Gobi","Namib","L’Atacama est un désert du nord du Chili."],["Quels pays se partagent le lac Titicaca ?","Pérou et Bolivie","Chili et Argentine","Brésil et Paraguay","Équateur et Colombie","Le lac se situe à la frontière du Pérou et de la Bolivie."],["Quelle est la capitale du Paraguay ?","Asunción","Georgetown","Caracas","Paramaribo","Asunción est la capitale paraguayenne."]],[["Quel traité de 1991 a fondé le MERCOSUR ?","Traité d’Asunción","Traité de Montevideo de 1980","Traité de Lima","Traité de Tordesillas","Le traité d’Asunción a fondé le MERCOSUR."],["Quelle est la capitale du Suriname ?","Paramaribo","Georgetown","Cayenne","Caracas","Paramaribo est la capitale du Suriname."],["Quel détroit sépare le continent de la grande île de la Terre de Feu ?","Magellan","Drake","Gibraltar","Béring","Le détroit de Magellan relie l’Atlantique au Pacifique."],["Quel pays faisait partie de la Grande Colombie, avec les actuels Colombie et Équateur ?","Venezuela","Chili","Uruguay","Paraguay","La Grande Colombie englobait aussi l’actuel Venezuela et Panama."],["En quelle année le Brésil a-t-il proclamé son indépendance ?","1822","1804","1810","1889","L’indépendance du Portugal a été proclamée en 1822."]]],["oceanie","Océanie","Australie, Nouvelle-Zélande et archipels du Pacifique.","OC",[["Quelle est la capitale de l’Australie ?","Canberra","Sydney","Melbourne","Perth","Canberra est la capitale australienne."],["Dans quel pays se trouve Auckland ?","Nouvelle-Zélande","Australie","Fidji","Samoa","Auckland se trouve sur l’île du Nord."],["Dans quel océan se trouvent les Fidji ?","Pacifique","Atlantique","Arctique","Indien","Les Fidji se trouvent dans le Pacifique Sud."],["Dans quel pays se trouve la Grande Barrière de corail ?","Australie","Nouvelle-Zélande","Tonga","Samoa","Elle longe la côte du Queensland."],["Quelle est la capitale de la Nouvelle-Zélande ?","Wellington","Auckland","Christchurch","Dunedin","Wellington est la capitale néo-zélandaise."]],[["Quelle est la capitale des Fidji ?","Suva","Apia","Nukuʻalofa","Port-Vila","Suva est la capitale des Fidji."],["Quel pays occupe l’est de l’île de Nouvelle-Guinée ?","Papouasie-Nouvelle-Guinée","Vanuatu","Fidji","Samoa","La Papouasie-Nouvelle-Guinée occupe la partie orientale de l’île."],["Quel détroit sépare les deux principales îles de Nouvelle-Zélande ?","Cook","Bass","Torres","Magellan","Le détroit de Cook sépare les îles du Nord et du Sud."],["Quel peuple autochtone est associé à la Nouvelle-Zélande ?","Māori","Inuit","Sámi","Aïnous","Les Māori sont le peuple autochtone de Nouvelle-Zélande."],["Quelle est la capitale de la Papouasie-Nouvelle-Guinée ?","Port Moresby","Honiara","Suva","Port-Vila","Port Moresby est la capitale du pays."]],[["Quel traité de 1840 concerne les relations entre les Māori et la Couronne britannique ?","Traité de Waitangi","Traité de Paris","Traité de Rome","Traité de Canberra","Le traité de Waitangi est un texte fondateur de 1840."],["Quelle est la capitale du Vanuatu ?","Port-Vila","Honiara","Apia","Funafuti","Port-Vila est la capitale du Vanuatu."],["Quel détroit sépare l’Australie continentale de la Tasmanie ?","Bass","Torres","Cook","Béring","Le détroit de Bass sépare la Tasmanie du continent."],["En quelle année la fédération australienne a-t-elle été créée ?","1901","1840","1945","1975","Le Commonwealth d’Australie a été constitué en 1901."],["Quelle est la capitale des îles Salomon ?","Honiara","Suva","Port Moresby","Majuro","Honiara est la capitale des îles Salomon."]]]];
+const REGION_NAMES=Object.fromEntries(REGION_DATA.map(r=>[r[0],r[1]]));
+let currentRegion="world";
+function regionalBank(region,level){
+ const r=REGION_DATA.find(x=>x[0]===region);
+ if(!r)return null;
+ const bank=r[4+["facile","intermediaire","expert"].indexOf(level)];
+ return bank.map(([question,correctText,a,b,c,explanation])=>{
+   const answers=shuffle([correctText,a,b,c]);
+   return {category:r[1].toUpperCase(),question,answers,correct:answers.indexOf(correctText),explanation};
+ });
+}
+function chooseRegion(){requestToken++;clearGame();gameQuestions=[];currentMode="geo";showScreen("region")}
+function selectRegion(region){if(region!=="world"&&!Object.hasOwn(REGION_NAMES,region))return;currentRegion=region;chooseMode("geo")}
+function renderRegions(){
+ const grid=document.getElementById("regionGrid");
+ REGION_DATA.forEach(([id,name,desc,code],i)=>{
+  const b=document.createElement("button");b.className="region-card";b.type="button";b.dataset.region=id;
+  const k=document.createElement("span");k.className="region-code";k.textContent=String(i+1).padStart(2,"0")+" / "+code;
+  const h=document.createElement("strong");h.textContent=name;
+  const p=document.createElement("small");p.textContent=desc;
+  const go=document.createElement("span");go.className="region-go";go.textContent="Explorer →";
+  b.append(k,h,p,go);grid.appendChild(b);
+ });
+ document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>selectRegion(b.dataset.region)));
+ document.getElementById("regionBack").addEventListener("click",goModes);
+}
 function questionBank(mode,level){
-  if(mode==="geo")return level==="expert"?geoExpertQuestions:level==="intermediaire"?geoQuestions:geoEasyQuestions;
+  if(mode==="geo"){const regional=regionalBank(currentRegion,level);return regional||(level==="expert"?geoExpertQuestions:level==="intermediaire"?geoQuestions:geoEasyQuestions);}
   return level==="expert"?mysteryExpertQuestions:level==="intermediaire"?mysteryIntermediateQuestions:mysteryQuestions;
 }
 
@@ -833,7 +1228,11 @@ const screens = {
   loading:document.getElementById("loadingScreen"),
   quiz:document.getElementById("quizScreen"),
   result:document.getElementById("resultScreen"),
-  error:document.getElementById("errorScreen")
+  error:document.getElementById("errorScreen"),
+  atlas:document.getElementById("atlasScreen"),
+  region:document.getElementById("regionScreen"),
+  passport:document.getElementById("passportScreen"),
+  review:document.getElementById("reviewScreen")
 };
 const answersElement=document.getElementById("answers");
 const feedbackElement=document.getElementById("feedback");
@@ -842,14 +1241,15 @@ const quizPhoto=document.getElementById("quizPhoto");
 let currentMode="geo",currentDifficulty="facile",currentPhotoType="places",gameQuestions=[],questionIndex=0,score=0,answered=false;
 let clueCount=1;
 let requestToken=0;
-const SAVE_KEY="passportquest_v7_active_game";
+const SAVE_KEY="passportquest_v14_active_game";
 let selectedAnswer=null;
+let statsCounted=false;
 function saveGame(){
   if(!gameQuestions.length)return;
   try{
     sessionStorage.setItem(SAVE_KEY,JSON.stringify({
-      currentMode,currentDifficulty,currentPhotoType,gameQuestions,questionIndex,score,answered,selectedAnswer,clueCount,
-      finished:!screens.result.hidden
+      currentMode,currentDifficulty,currentPhotoType,currentRegion,gameQuestions,questionIndex,score,answered,selectedAnswer,clueCount,
+      finished:!screens.result.hidden,statsCounted
     }));
   }catch(e){console.warn("Sauvegarde indisponible",e)}
 }
@@ -868,11 +1268,12 @@ function restoreGame(){
        saved.questionIndex>saved.gameQuestions.length||
        (!saved.finished&&saved.questionIndex===saved.gameQuestions.length))return;
     currentMode=saved.currentMode;
+    currentRegion=Object.hasOwn(REGION_NAMES,saved.currentRegion)?saved.currentRegion:"world";
     currentDifficulty=saved.currentDifficulty;
     currentPhotoType=saved.currentPhotoType==="history"?"history":"places";
     gameQuestions=saved.gameQuestions;
     questionIndex=saved.questionIndex;
-    score=Number(saved.score)||0;
+    score=Number(saved.score)||0;statsCounted=!!saved.statsCounted;
     answered=false;
     if(saved.finished){showResults();return}
     showScreen("quiz");
@@ -896,6 +1297,7 @@ function restoreGame(){
 
 function showScreen(name){
   Object.entries(screens).forEach(([key,element])=>{element.hidden=key!==name});
+  document.querySelectorAll(".site-header nav button").forEach(b=>{const active=(name==="home"&&b.id==="navHome")||(name==="atlas"&&b.id==="navAtlas")||(["passport","review"].includes(name)&&b.id==="navPassport")||(!["home","atlas","passport","review"].includes(name)&&b.id==="navModes");b.classList.toggle("active",active)});
   window.scrollTo(0,0);
 }
 
@@ -911,7 +1313,7 @@ function chooseMode(mode){
   gameQuestions=[];
   currentMode=mode;
   document.getElementById("difficultyDescription").textContent=
-    (mode==="photo"?(currentPhotoType==="history"?"Histoire & géopolitique":"Lieux du monde"):MODE_LABELS[mode])+" : sélectionne une difficulté. Les questions changeront selon ton choix.";
+    (mode==="photo"?(currentPhotoType==="history"?"Histoire & géopolitique":"Lieux du monde"):(mode==="geo"&&currentRegion!=="world"?REGION_NAMES[currentRegion]:MODE_LABELS[mode]))+" : sélectionne une difficulté. Les questions changeront selon ton choix.";
   showScreen("difficulty");
 }
 
@@ -961,7 +1363,7 @@ async function loadPhotos(level,type="places"){
 
 async function startQuiz(mode,level="facile"){
   if(!MODE_LABELS[mode]||!Object.hasOwn(LEVEL_LABELS,level))return;
-  currentMode=mode;currentDifficulty=level;gameQuestions=[];questionIndex=0;score=0;answered=false;selectedAnswer=null;clearGame();
+  currentMode=mode;currentDifficulty=level;gameQuestions=[];questionIndex=0;score=0;answered=false;selectedAnswer=null;statsCounted=false;clearGame();
   const token=++requestToken;
   if(mode==="photo"){
     showScreen("loading");
@@ -1086,6 +1488,7 @@ function showAnswer(index,restoring){
   if(answered)return;
   answered=true;selectedAnswer=index;
   const q=gameQuestions[questionIndex],correct=index===q.correct;
+  if(!restoring)logQuizAnswer(q,index,currentMode,currentMode==="geo"?currentRegion:"",currentDifficulty);
   if(correct&&!restoring)score+=currentMode==="mystery"?Math.max(1,4-clueCount):1;
   if(currentMode==="mystery")renderClues();
   answersElement.querySelectorAll(".answer").forEach((button,i)=>{
@@ -1115,11 +1518,14 @@ function showResults(){
   const max=total*(currentMode==="mystery"?3:1);
   document.getElementById("finalScore").textContent=score+" / "+max;
   document.getElementById("changePhotoCategory").hidden=currentMode!=="photo";
+  document.getElementById("changeRegion").hidden=currentMode!=="geo";
   document.getElementById("resultMessage").textContent=
     score===max?"🌟 Score parfait ! Tu connais vraiment bien le monde !":
     score/max>=.7?"🌍 Très belle performance ! Tu maîtrises déjà beaucoup de sujets.":
     score/max>=.4?"👏 Bien joué ! Tu as de bonnes bases. Continue à explorer.":
     "🚀 Chaque question est l'occasion d'apprendre. Réessaie pour progresser !";
+  if(!statsCounted){logCompletedQuiz();statsCounted=true}
+  awardPassportQuiz();
   saveGame();
 }
 function goHome(){requestToken++;clearGame();showScreen("home")}
@@ -1129,7 +1535,8 @@ document.getElementById("headerHome").addEventListener("click",goHome);
 document.getElementById("navHome").addEventListener("click",goHome);
 document.getElementById("navModes").addEventListener("click",goModes);
 document.getElementById("heroStart").addEventListener("click",goModes);
-document.getElementById("geoStart").addEventListener("click",()=>chooseMode("geo"));
+document.getElementById("geoStart").addEventListener("click",chooseRegion);
+document.getElementById("changeRegion").addEventListener("click",chooseRegion);
 document.getElementById("photoStart").addEventListener("click",choosePhotoCategory);
 document.getElementById("photoCategoryBack").addEventListener("click",goModes);
 document.querySelectorAll(".photo-category-card").forEach(button=>{
@@ -1145,13 +1552,602 @@ document.getElementById("retryButton").addEventListener("click",()=>startQuiz("p
 document.getElementById("errorHome").addEventListener("click",goHome);
 document.getElementById("restartButton").addEventListener("click",()=>startQuiz(currentMode,currentDifficulty));
 document.getElementById("changeDifficulty").addEventListener("click",()=>chooseMode(currentMode));
-document.getElementById("difficultyBack").addEventListener("click",()=>{if(currentMode==="photo")choosePhotoCategory();else goModes()});
+document.getElementById("difficultyBack").addEventListener("click",()=>{if(currentMode==="photo")choosePhotoCategory();else if(currentMode==="geo")chooseRegion();else goModes()});
 document.querySelectorAll(".level-card").forEach(button=>{
   button.addEventListener("click",()=>startQuiz(currentMode,button.dataset.level));
 });
 document.getElementById("backHome").addEventListener("click",goHome);
 nextButton.addEventListener("click",nextQuestion);
+
+/* V12 — Récompenses de quiz indépendantes de l'API cartographique.
+   Les tampons du globe sont calculés depuis un instantané de sa progression. */
+const passportQuizKey="passportquest_v14_quiz_stamps";
+const passportAtlasKey="passportquest_v14_atlas_snapshot";
+const passportLevels=["facile","intermediaire","expert"];
+const passportRegions=REGION_DATA.map(([id,name,,code])=>({id,name,code}));
+function pqRead(key){try{return JSON.parse(localStorage.getItem(key)||"null")}catch(e){return null}}
+let quizStamps=pqRead(passportQuizKey)??pqRead("passportquest_v13_quiz_stamps")??pqRead("passportquest_v12_quiz_stamps")??{};
+if(typeof quizStamps!=="object"||Array.isArray(quizStamps))quizStamps={};
+let atlasSnapshot=pqRead(passportAtlasKey)??pqRead("passportquest_v13_atlas_snapshot")??pqRead("passportquest_v12_atlas_snapshot");
+const visaKey="passportquest_v14_country_visas";
+let visas=pqRead(visaKey)??pqRead("passportquest_v13_country_visas")??{};
+if(typeof visas!=="object"||Array.isArray(visas))visas={};
+let passportStorageOK=true;
+function pqWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){passportStorageOK=false}}
+pqWrite(passportQuizKey,quizStamps);pqWrite(visaKey,visas);
+if(atlasSnapshot)pqWrite(passportAtlasKey,atlasSnapshot);
+function recordCountryVisa(key,name,score,total){
+ if(total<3||score/total<.8)return false;
+ const old=visas[key];
+ if(!old||score/total>old.score/old.total){visas[key]={name,score,total,date:old?.date||new Date().toISOString()};pqWrite(visaKey,visas)}
+ return true;
+}
+function recordAtlasSnapshot(total,found,regions){
+ if(!Number.isInteger(total)||total<=0)return;
+ atlasSnapshot={total,found,regions};pqWrite(passportAtlasKey,atlasSnapshot);
+ if(!screens.passport.hidden)renderPassport();
+}
+function awardPassportQuiz(){
+ const banner=document.getElementById("passportReward"),link=document.getElementById("resultPassport");
+ const regional=currentMode==="geo"&&Object.hasOwn(REGION_NAMES,currentRegion);
+ banner.hidden=!regional;link.hidden=!regional;
+ if(!regional)return;
+ if(!gameQuestions.length||score/gameQuestions.length<.8){banner.textContent="Encore un effort : obtiens au moins 80 % pour débloquer le tampon de "+REGION_NAMES[currentRegion]+".";return}
+ const old=quizStamps[currentRegion],level=passportLevels.indexOf(currentDifficulty);
+ if(!old||passportLevels.indexOf(old.level)<level){
+  quizStamps[currentRegion]={level:currentDifficulty,date:old?.date||new Date().toISOString()};
+  pqWrite(passportQuizKey,quizStamps);
+  banner.textContent=(old?"Tampon amélioré : ":"Nouveau tampon débloqué : ")+REGION_NAMES[currentRegion]+" · "+LEVEL_LABELS[currentDifficulty]+" !";
+ }else banner.textContent="Tampon de "+REGION_NAMES[currentRegion]+" déjà obtenu · "+LEVEL_LABELS[old.level]+".";
+ if(!passportStorageOK)banner.textContent+=" (Sauvegarde locale indisponible.)";
+}
+function stampElement({code,type,title,earned,detail,date,pct}){
+ const item=document.createElement("article");item.className="stamp-item";
+ const seal=document.createElement("div");seal.className="stamp-seal"+(earned?" earned":"");seal.setAttribute("aria-label",earned?"Tampon obtenu":"Tampon à débloquer");
+ const t=document.createElement("span");t.className="seal-type";t.textContent=type;
+ const n=document.createElement("span");n.className="seal-code";n.textContent=code;
+ const s=document.createElement("span");s.className="seal-state";s.textContent=earned?"VALIDÉ":"À DÉBLOQUER";seal.append(t,n,s);
+ const h=document.createElement("h4");h.textContent=title;
+ const d=document.createElement("span");d.className="stamp-caption";d.textContent=detail;
+ item.append(seal,h,d);
+ if(date){const time=new Date(date);if(!Number.isNaN(time.getTime())){const day=document.createElement("span");day.className="stamp-date";day.textContent=time.toLocaleDateString("fr-FR");item.append(day)}}
+ if(typeof pct==="number"){const bar=document.createElement("div");bar.className="passport-progress";bar.setAttribute("role","progressbar");bar.setAttribute("aria-label",title);bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-valuenow",String(Math.round(pct)));const fill=document.createElement("span");fill.style.width=Math.min(100,Math.max(0,pct))+"%";bar.append(fill);item.append(bar)}
+ return item;
+}
+function renderPassport(){
+ const quiz=document.getElementById("passportQuizStamps"),atlas=document.getElementById("passportGlobeStamps"),milestones=document.getElementById("passportMilestones");
+ quiz.replaceChildren();atlas.replaceChildren();milestones.replaceChildren();
+ let earned=0;
+ const snapshot=atlasSnapshot;
+ for(const r of passportRegions){
+  const q=quizStamps[r.id],valid=q&&passportLevels.includes(q.level);
+  if(valid)earned++;
+  quiz.append(stampElement({code:r.code,type:"QUIZ",title:r.name,earned:!!valid,detail:valid?LEVEL_LABELS[q.level]:"Réussir un quiz à 80 %",date:valid?q.date:null}));
+  const g=snapshot?.regions?.[r.name],total=g?.total||0,found=g?.found||0,complete=total>0&&found>=total;
+  if(complete)earned++;
+  atlas.append(stampElement({code:r.code,type:"GLOBE",title:r.name,earned:complete,detail:total?found+" / "+total+" territoires":"Ouvre l’atlas pour synchroniser",pct:total?found/total*100:0}));
+ }
+ const total=snapshot?.total||0,found=snapshot?.found||0;
+ const goals=[{code:"10",title:"Premières escales",goal:10,desc:"10 territoires validés"},{code:"50",title:"Grand voyageur",goal:50,desc:"50 territoires validés"},{code:"100%",title:"Tour du monde",goal:total,desc:"Tous les territoires du globe"}];
+ goals.forEach((g,i)=>{const done=g.goal>0&&found>=g.goal;if(done)earned++;milestones.append(stampElement({code:g.code,type:"DISTINCTION",title:g.title,earned:done,detail:g.desc,pct:g.goal>0?found/g.goal*100:0}))});
+ document.getElementById("passportTotal").textContent=earned+" / 15";
+ renderVisaPages();renderPassportStats();
+ document.getElementById("passportNote").textContent=(!snapshot?"Ouvre Explorer une première fois pour synchroniser ta progression du globe. ":"")+(!passportStorageOK?"Le stockage local est indisponible. ":"Collection conservée sur ce navigateur, sans compte. Les tampons du globe suivent ta progression : si tu la réinitialises, ils seront retirés.");
+}
+function openPassport(){requestToken++;clearGame();showScreen("passport");renderPassport();closePassportBook()}
+document.getElementById("navPassport").addEventListener("click",openPassport);
+document.getElementById("resultPassport").addEventListener("click",openPassport);
+document.getElementById("passportBack").addEventListener("click",goModes);
+document.getElementById("passportPlay").addEventListener("click",chooseRegion);
+document.getElementById("passportExplore").addEventListener("click",()=>document.getElementById("navAtlas").click());
+document.getElementById("passportReset").addEventListener("click",()=>{if(confirm("Effacer uniquement les tampons obtenus dans les quiz ?")){quizStamps={};pqWrite(passportQuizKey,quizStamps);renderPassport()}});
+
+
+/* V14 : stockage des performances et des erreurs, sans inventer d'historique. */
+const logKey="passportquest_v14_learning";
+const savedLog=pqRead(logKey);
+let learning=savedLog&&typeof savedLog==="object"&&!Array.isArray(savedLog)?savedLog:{};
+const nat=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+learning.answered=nat(learning.answered);learning.correct=nat(learning.correct);learning.completed=nat(learning.completed);
+learning.regions=learning.regions&&typeof learning.regions==="object"?learning.regions:{};
+learning.errors=learning.errors&&typeof learning.errors==="object"?learning.errors:{};
+learning.locations=learning.locations&&typeof learning.locations==="object"?learning.locations:{};
+function saveLearning(){pqWrite(logKey,learning)}
+function logCompletedQuiz(){learning.completed++;saveLearning()}
+function errorKey(q,mode){return JSON.stringify([mode,q.question,q.answers[q.correct],q.file||q.imageUrl||""])}
+function logQuizAnswer(q,index,mode,region,level){
+ if(!q||!Array.isArray(q.answers)||!Number.isInteger(q.correct)||!Number.isInteger(index))return;
+ const ok=index===q.correct;learning.answered++;if(ok)learning.correct++;
+ if(Object.hasOwn(REGION_NAMES,region)){
+  const n=learning.regions[region]||{answered:0,correct:0};n.answered++;if(ok)n.correct++;learning.regions[region]=n;
+ }
+ const k=errorKey(q,mode);
+ if(ok)delete learning.errors[k];
+ else{
+  learning.errors[k]={question:q.question,answers:q.answers.slice(),correct:q.correct,explanation:q.explanation||"",clues:Array.isArray(q.clues)?q.clues.slice():[],imageUrl:q.imageUrl||"",sourceUrl:q.sourceUrl||"",artist:q.artist||"",license:q.license||"",previous:q.answers[index],mode,level:level||"",date:Date.now()};
+ }
+ saveLearning();
+}
+function markLocationError(key,name){learning.locations[key]={name};saveLearning()}
+function resolveLocation(key){if(Object.hasOwn(learning.locations,key)){delete learning.locations[key];saveLearning()}}
+function errorEntries(){return Object.entries(learning.errors).filter(([,q])=>q&&Array.isArray(q.answers)&&q.answers[q.correct]!=null).sort((a,b)=>b[1].date-a[1].date)}
+function pct(a,b){return b?Math.round(a/b*100)+" %":"—"}
+function renderPassportStats(){
+ const container=document.getElementById("passportStats");container.replaceChildren();
+ const rec=nat(pqRead("passportquest_v14_chrono_best")??pqRead("passportquest_v13_chrono_best"));
+ const values=[["Parties de quiz terminées",learning.completed],["Bonnes réponses",pct(learning.correct,learning.answered)],["Territoires localisés",atlasSnapshot?.found||0],["Record chrono (2 min)",rec],["Tampons",document.getElementById("passportTotal").textContent],["Visas",Object.keys(visas).length]];
+ values.forEach(([label,v])=>{const box=document.createElement("div");box.className="pq-stat";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=label;b.textContent=v;box.append(a,b);container.append(box)});
+ const regions=document.getElementById("passportRegionStats");regions.replaceChildren();
+ passportRegions.forEach(r=>{const n=learning.regions[r.id]||{answered:0,correct:0},p=n.answered?Math.round(n.correct/n.answered*100):0;const row=document.createElement("div");row.className="pq-region-stat";const t=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span");a.textContent=r.name;b.textContent=n.answered?p+" % ("+n.correct+"/"+n.answered+")":"Pas encore joué";t.append(a,b);const track=document.createElement("div");track.className="pq-region-track";const fill=document.createElement("span");fill.style.width=p+"%";track.append(fill);row.append(t,track);regions.append(row)});
+ document.getElementById("passportReviewSummary").textContent=errorEntries().length+" question(s) et "+Object.keys(learning.locations).length+" territoire(s) à revoir.";
+}
+let bookPage=0,visaPage=0;
+function renderVisaPages(){
+ const left=document.getElementById("passportVisas"),right=document.getElementById("passportVisasRight");
+ left.replaceChildren();right.replaceChildren();
+ const entries=Object.values(visas).filter(v=>v&&typeof v.name==="string").sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+ const pages=Math.max(1,Math.ceil(entries.length/8));visaPage=Math.max(0,Math.min(visaPage,pages-1));
+ document.getElementById("passportVisaCount").textContent="· "+entries.length;document.getElementById("passportClosedVisas").textContent=entries.length;
+ document.getElementById("visaPageNumber").textContent=(visaPage+1)+" / "+pages;document.getElementById("visaPrev").disabled=visaPage===0;document.getElementById("visaNext").disabled=visaPage===pages-1;
+ if(!entries.length){const p=document.createElement("p");p.textContent="Aucun visa pour le moment. Lance un mini-quiz depuis une fiche pays dans Explorer.";left.append(p)}
+ entries.slice(visaPage*8,visaPage*8+8).forEach((v,i)=>{const item=document.createElement("article");item.className="visa-card";const h=document.createElement("strong");h.textContent=v.name;const d=document.createElement("span");d.textContent="VISA VALIDÉ · "+v.score+" / "+v.total;item.append(h,d);if(v.date){const date=document.createElement("span");date.textContent=new Date(v.date).toLocaleDateString("fr-FR");item.append(date)}(i<4?left:right).append(item)});
+}
+function showBookPage(n){bookPage=Math.min(3,Math.max(0,n));document.querySelectorAll("[data-spread]").forEach(p=>{p.hidden=Number(p.dataset.spread)!==bookPage;p.classList.remove("turning");if(!p.hidden){void p.offsetWidth;p.classList.add("turning")}});document.getElementById("passportPageNumber").textContent=(bookPage+1)+" / 4";document.getElementById("passportPrev").disabled=bookPage===0;document.getElementById("passportNext").disabled=bookPage===3}
+function openPassportBook(){document.getElementById("passportClosed").hidden=true;const v=document.getElementById("passportOpenView");v.hidden=false;v.classList.remove("opening");void v.offsetWidth;v.classList.add("opening");showBookPage(0)}
+function closePassportBook(){document.getElementById("passportClosed").hidden=false;document.getElementById("passportOpenView").hidden=true}
+let reviewDeck=[],reviewIndex=0,reviewAnswered=false;
+function renderReviewCounts(){
+ document.getElementById("reviewCount").textContent=errorEntries().length+" question(s)";
+ document.getElementById("reviewGeoCount").textContent=Object.keys(learning.locations).length+" territoire(s) à revoir";
+ document.getElementById("reviewStart").disabled=!errorEntries().length;
+ document.getElementById("reviewGlobe").disabled=!Object.keys(learning.locations).length;
+}
+function openReview(){requestToken++;clearGame();showScreen("review");reviewDeck=[];reviewIndex=0;reviewAnswered=false;renderReviewCounts();clearReviewCard("Prêt à réviser ?","Choisis les questions ou les pays à revoir.")}
+function clearReviewCard(title,feedback){
+ document.getElementById("reviewCounter").textContent="RÉVISION PERSONNALISÉE";document.getElementById("reviewQuestion").textContent=title;document.getElementById("reviewPrevious").textContent="";document.getElementById("reviewFeedback").textContent=feedback;document.getElementById("reviewOptions").replaceChildren();document.getElementById("reviewPhoto").hidden=true;document.getElementById("reviewPhoto").removeAttribute("src");document.getElementById("reviewCredit").hidden=true;document.getElementById("reviewClues").hidden=true;document.getElementById("reviewNext").hidden=true;
+}
+function startReview(){reviewDeck=errorEntries().map(([k])=>k);reviewIndex=0;renderReviewQuestion()}
+function httpsURL(s){try{const u=new URL(s);return u.protocol==="https:"?u.href:""}catch(e){return ""}}
+function renderReviewQuestion(){
+ const key=reviewDeck[reviewIndex],q=learning.errors[key];reviewAnswered=false;
+ if(!q){if(reviewIndex<reviewDeck.length){reviewIndex++;renderReviewQuestion();return}clearReviewCard("Révision terminée !","Il reste "+errorEntries().length+" question(s) à retravailler. Tu peux relancer une session.");renderReviewCounts();return}
+ clearReviewCard(q.question,"");
+ document.getElementById("reviewCounter").textContent="QUESTION "+(reviewIndex+1)+" / "+reviewDeck.length;
+ document.getElementById("reviewPrevious").textContent="Ta réponse précédente : "+q.previous;
+ if(q.clues?.length){const list=document.getElementById("reviewClues");list.replaceChildren();q.clues.forEach(v=>{const li=document.createElement("li");li.textContent=v;list.append(li)});list.hidden=false}
+ const options=document.getElementById("reviewOptions"),photo=document.getElementById("reviewPhoto"),url=httpsURL(q.imageUrl);
+ if(url){photo.hidden=false;photo.onerror=()=>{if(reviewDeck[reviewIndex]!==key||reviewAnswered)return;photo.hidden=true;options.replaceChildren();document.getElementById("reviewFeedback").textContent="Image indisponible : cette question reste dans ton carnet.";reviewAnswered=true;document.getElementById("reviewNext").hidden=false};photo.src=url;
+ const credit=document.getElementById("reviewCredit");credit.replaceChildren();credit.hidden=false;credit.textContent=[q.artist,q.license].filter(Boolean).join(" · ");const source=httpsURL(q.sourceUrl);if(source){const a=document.createElement("a");a.href=source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=" Voir la source";credit.append(a)}}
+ shuffle(q.answers.map((a,i)=>({a,i}))).forEach(({a,i})=>{const b=document.createElement("button");b.className="answer";b.type="button";b.textContent=a;b.addEventListener("click",()=>{
+  if(reviewAnswered)return;reviewAnswered=true;const ok=i===q.correct;
+  Array.from(options.children).forEach(x=>{x.disabled=true;if(x.dataset.index===String(q.correct))x.classList.add("correct");else if(x===b)x.classList.add("wrong")});
+  if(ok){delete learning.errors[key];saveLearning();renderReviewCounts()}
+  document.getElementById("reviewFeedback").textContent=(ok?"Bonne réponse ! Erreur corrigée. ":"Bonne réponse : "+q.answers[q.correct]+". Cette question reste à revoir. ")+q.explanation;
+  document.getElementById("reviewNext").hidden=false;
+ });b.dataset.index=i;options.append(b)});
+}
+document.getElementById("passportCoverClick").addEventListener("click",openPassportBook);
+document.getElementById("passportOpen").addEventListener("click",openPassportBook);
+document.getElementById("passportClose").addEventListener("click",closePassportBook);
+document.getElementById("passportPrev").addEventListener("click",()=>showBookPage(bookPage-1));
+document.getElementById("passportNext").addEventListener("click",()=>showBookPage(bookPage+1));
+document.getElementById("visaPrev").addEventListener("click",()=>{visaPage--;renderVisaPages()});
+document.getElementById("visaNext").addEventListener("click",()=>{visaPage++;renderVisaPages()});
+document.getElementById("heroExplore").addEventListener("click",()=>document.getElementById("navAtlas").click());
+document.getElementById("homeExplore").addEventListener("click",()=>document.getElementById("navAtlas").click());
+document.getElementById("homePassport").addEventListener("click",openPassport);
+document.getElementById("passportReview").addEventListener("click",openReview);
+document.getElementById("resultReview").addEventListener("click",openReview);
+document.getElementById("reviewBack").addEventListener("click",()=>{openPassport();openPassportBook();showBookPage(3)});
+document.getElementById("reviewStart").addEventListener("click",startReview);
+document.getElementById("reviewNext").addEventListener("click",()=>{if(reviewAnswered){reviewIndex++;renderReviewQuestion()}});
+
+renderRegions();
 restoreGame();
+
+
+/* V11 : atlas indépendant, données pays et progression persistante. */
+(()=>{
+ const el=id=>document.getElementById(id);
+ const host=el("atlasGlobe"),loading=el("atlasLoading"),select=el("atlasSelect"),status=el("atlasStatus");
+ const challenge=el("atlasChallenge"),skip=el("atlasSkip"),retry=el("atlasRetry"),reset=el("atlasReset");
+ const KEY="passportquest_atlas_v14";
+ const REGIONS=["Europe","Asie","Afrique","Amérique du Nord","Amérique du Sud","Océanie","Autres territoires"];
+ const REGION_MAP={Europe:"Europe",Asia:"Asie",Africa:"Afrique","North America":"Amérique du Nord","South America":"Amérique du Sud",Oceania:"Océanie",Antarctica:"Antarctique","Central America":"Amérique du Nord",Caribbean:"Amérique du Nord"};
+ const nf=new Intl.NumberFormat("fr-FR");
+ const display=type=>{try{return new Intl.DisplayNames(["fr"],{type})}catch(e){return null}};
+ const names=display("region"),languages=display("language"),currencies=display("currency");
+ const translate=(d,code,fallback)=>{try{const n=d?.of(code);return n&&n!==code?n:fallback||code}catch(e){return fallback||code}};
+ const fr={France:"France",Germany:"Allemagne",Italy:"Italie",Spain:"Espagne","United States of America":"États-Unis","United States":"États-Unis","United Kingdom":"Royaume-Uni",Japan:"Japon",China:"Chine",India:"Inde",Brazil:"Brésil",Egypt:"Égypte",Australia:"Australie",Russia:"Russie",Morocco:"Maroc",Algeria:"Algérie",Somaliland:"Somaliland","Northern Cyprus":"Chypre du Nord",Kosovo:"Kosovo"};
+ const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const safeInt=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+ function readProgress(){
+  try{const p=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("passportquest_atlas_v13")||localStorage.getItem("passportquest_atlas_v12")||localStorage.getItem("passportquest_atlas_v11")||"{}")||{};return {won:[...new Set(Array.isArray(p.won)?p.won.filter(x=>typeof x==="string"):[])],attempts:safeInt(p.attempts),hits:safeInt(p.hits),streak:safeInt(p.streak),pending:typeof p.pending==="string"?p.pending:""}}
+  catch(e){return {won:[],attempts:0,hits:0,streak:0,pending:""}}
+ }
+ let progress=readProgress(),won=new Set(progress.won);
+ let globe=null,countries=[],pool=[],selected=null,target=null,hover=null,busy=false,ready=false,mode="free",lastCorrect=null;
+ let catalogState="idle",catalog2=new Map(),catalog3=new Map(),catalogNames=new Map();
+ let mini=null,reviewGeoTarget=null,reviewGeoSeen=new Set();
+ const CHRONO_KEY="passportquest_v14_chrono_best",DURATION=120;
+ let chronoBest=safeInt(pqRead(CHRONO_KEY)??pqRead("passportquest_v13_chrono_best")),chrono=null,chronoTimer=null;
+ pqWrite(CHRONO_KEY,chronoBest);
+ el("atlasChronoBest").textContent=chronoBest;
+ function save(){
+  progress.won=[...won];progress.pending=target?keyOf(target):"";
+  try{localStorage.setItem(KEY,JSON.stringify(progress));el("atlasSaveNote").textContent="Progression enregistrée sur cet appareil."}
+  catch(e){el("atlasSaveNote").textContent="Le stockage du navigateur est indisponible : la progression ne pourra pas être conservée."}
+ }
+ function code2(f){const p=f.properties||{};return [p.ISO_A2,p.ISO_A2_EH,p.WB_A2].find(x=>/^[A-Z]{2}$/.test(x||""))||""}
+ function code3(f){const p=f.properties||{};return [p.ISO_A3,p.ISO_A3_EH,p.ADM0_A3,f.id].find(x=>/^[A-Z]{3}$/.test(x||""))||""}
+ function rawName(f){const p=f.properties||{};return p.ADMIN||p.name||p.NAME||p.NAME_EN||"Territoire"}
+ function countryOf(f){
+  const p=f.properties||{};
+  // Do not associate disputed territories with a different country's statistics.
+  if(["Somaliland","Northern Cyprus","N. Cyprus"].includes(rawName(f)))return null;
+  return catalog2.get(code2(f))||catalog3.get(code3(f))||catalogNames.get(normalize(rawName(f)))||null;
+ }
+ function keyOf(f){return code3(f)||code2(f)||"territoire:"+normalize(rawName(f))}
+ function nameOf(f){
+  const d=countryOf(f),p=f.properties||{};
+  if(d?.translations?.fra?.common)return d.translations.fra.common;
+  if(p.NAME_FR&&p.NAME_FR!=="-99")return p.NAME_FR;
+  const code=code2(f),n=rawName(f);
+  return code?translate(names,code,fr[n]||n):fr[n]||n;
+ }
+ function regionOf(f){
+  const p=f.properties||{},d=countryOf(f);
+  if(p.CONTINENT&&REGION_MAP[p.CONTINENT])return REGION_MAP[p.CONTINENT];
+  if(d?.region==="Americas")return d.subregion==="South America"?"Amérique du Sud":"Amérique du Nord";
+  return REGION_MAP[d?.region]||"Autres territoires";
+ }
+ function color(f){
+  if(mode==="review")return f===hover?"#7295ab":"rgba(61,110,142,0.65)";
+  if(mode==="chrono"){if(chrono?.solved.has(keyOf(f)))return "#d3b990";return f===hover?"#7295ab":"rgba(61,110,142,0.65)"}
+  if(won.has(keyOf(f)))return "#d3b990";
+  if(mode==="free"&&f===selected)return "#8ab9d2";
+  if(f===hover)return "#7295ab";
+  return "rgba(61,110,142,0.65)";
+ }
+ function refresh(){
+  if(globe)globe.polygonCapColor(color);
+  const label=el("atlasHoverLabel");label.hidden=mode!=="free"||!hover;label.textContent=mode==="free"&&hover?nameOf(hover):"";
+ }
+ function resize(){if(globe&&host.clientWidth>0&&host.clientHeight>0)globe.width(host.clientWidth).height(host.clientHeight)}
+ function updateStats(){
+  const total=pool.length,found=pool.filter(f=>won.has(keyOf(f))).length,pct=total?Math.round(found/total*100):0;
+  el("atlasFound").textContent=found+" / "+(total||"—");el("atlasPercent").textContent=pct+" %";
+  el("atlasAccuracy").textContent=progress.attempts?Math.min(100,Math.round(progress.hits/progress.attempts*100))+" %":"—";
+  el("atlasStreak").textContent=progress.streak;
+  el("atlasOverall").setAttribute("aria-valuenow",String(pct));el("atlasOverallFill").style.width=pct+"%";
+  const out=el("atlasContinents");out.replaceChildren();
+  const regionCounts={};
+  REGIONS.forEach(region=>{
+   const list=pool.filter(f=>regionOf(f)===region);if(!list.length)return;
+   const n=list.filter(f=>won.has(keyOf(f))).length;
+   regionCounts[region]={found:n,total:list.length};
+   const line=document.createElement("div");line.className="atlas-continent";
+   const top=document.createElement("div");top.className="atlas-continent-top";
+   const a=document.createElement("span");a.textContent=region;
+   const b=document.createElement("span");b.textContent=n+" / "+list.length;top.append(a,b);
+   const bar=document.createElement("div");bar.className="atlas-progress";
+   const fill=document.createElement("span");fill.style.width=(n/list.length*100)+"%";bar.appendChild(fill);
+   line.append(top,bar);out.appendChild(line);
+  });
+  recordAtlasSnapshot(total,found,regionCounts);
+ }
+ function addFact(label,value){
+  const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+  dt.textContent=label;dd.textContent=value||"Non renseigné";row.append(dt,dd);el("atlasFacts").appendChild(row);
+ }
+ function renderCountry(){
+  const facts=el("atlasFacts"),note=el("atlasDataNote");facts.replaceChildren();
+  el("atlasMiniStart").hidden=!selected;el("atlasMiniStart").disabled=!selected||catalogState!=="ready"||!countryOf(selected);el("atlasMiniNote").textContent="";
+  if(!selected){el("atlasFlag").textContent="";el("atlasName").textContent="Choisis un pays";el("atlasDetail").textContent="Clique sur un territoire ou sélectionne-le dans la liste pour ouvrir sa fiche.";facts.hidden=true;note.textContent="";return}
+  const f=selected,d=countryOf(f),p=f.properties||{},reg=regionOf(f);
+  el("atlasName").textContent=nameOf(f);el("atlasFlag").textContent=d?.flag||"";
+  el("atlasDetail").textContent=reg+(won.has(keyOf(f))?" · Territoire validé":"");
+  facts.hidden=false;
+  addFact("Capitale",d?.capital?.join(" / "));
+  const pop=Number(p.POP_EST),year=Number(p.POP_YEAR);
+  addFact("Population",Number.isFinite(pop)&&pop>0?"≈ "+nf.format(Math.round(pop))+(year>1900?" ("+year+")":""):"Non renseignée");
+  addFact("Superficie",typeof d?.area==="number"&&d.area>0?nf.format(d.area)+" km²":null);
+  addFact("Monnaie",Object.entries(d?.currencies||{}).map(([code,v])=>translate(currencies,code,v.name)+" ("+code+")").join(", "));
+  addFact("Langues",Object.entries(d?.languages||{}).map(([code,v])=>translate(languages,code,v)).join(", "));
+  addFact("Continent",reg);
+  el("atlasMiniNote").textContent=visas[keyOf(f)]?"Visa déjà obtenu · tu peux rejouer.":catalogState==="loading"?"Le mini-quiz sera disponible après le chargement des données.":!d?"Mini-quiz indisponible pour ce territoire.":"Réussis au moins 80 % pour obtenir le visa national.";
+  note.textContent=catalogState==="loading"?"Chargement des données complémentaires…":d?"Population : estimation du jeu de données cartographiques, non actualisée en temps réel.": "Certaines données ne sont pas disponibles pour ce territoire.";
+ }
+ function fillSelect(){
+  const value=selected?keyOf(selected):"";
+  select.replaceChildren(new Option("Sélectionner un territoire",""));
+  [...countries].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),"fr")).forEach(f=>select.add(new Option(nameOf(f),keyOf(f))));
+  select.value=value;
+ }
+ async function fetchJSON(url,ms=10000){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),ms);
+  try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}
+ }
+ async function loadCatalog(){
+  if(catalogState==="loading"||catalogState==="ready")return;
+  catalogState="loading";if(selected&&mode==="free")renderCountry();
+  for(const url of ["https://cdn.jsdelivr.net/gh/mledoze/countries@master/countries.json","https://raw.githubusercontent.com/mledoze/countries/master/countries.json"]){
+   try{
+    const rows=await fetchJSON(url);if(!Array.isArray(rows)||rows.length<150)throw Error("Catalogue incomplet");
+    rows.forEach(d=>{if(d.cca2)catalog2.set(d.cca2,d);if(d.cca3)catalog3.set(d.cca3,d);[d.name?.common,d.name?.official,...(d.altSpellings||[])].forEach(n=>{if(n)catalogNames.set(normalize(n),d)})});
+    catalogState="ready";
+    if(ready){fillSelect();if(mode==="free")renderCountry();else if(target)el("atlasTarget").textContent="Où se trouve : "+nameOf(target)+" ?";updateStats();refresh()}
+    return;
+   }catch(e){console.warn("Atlas : catalogue indisponible",e)}
+  }
+  catalogState="error";if(mode==="free"&&selected)renderCountry();
+ }
+ function focusCountry(f){
+  if(!globe)return;
+  const d=countryOf(f);
+  if(Array.isArray(d?.latlng)&&d.latlng.length>=2&&d.latlng.every(Number.isFinite)){globe.pointOfView({lat:d.latlng[0],lng:d.latlng[1],altitude:1.35},750);return}
+  const g=f.geometry,rings=g.type==="MultiPolygon"?g.coordinates.map(x=>x[0]):[g.coordinates[0]];
+  const ring=rings.reduce((a,b)=>a.length>b.length?a:b,[]);
+  if(ring.length){let x=0,y=0,z=0;for(const [lon,lat] of ring){const l=lon*Math.PI/180,b=lat*Math.PI/180;x+=Math.cos(b)*Math.cos(l);y+=Math.cos(b)*Math.sin(l);z+=Math.sin(b)}globe.pointOfView({lat:Math.atan2(z,Math.hypot(x,y))*180/Math.PI,lng:Math.atan2(y,x)*180/Math.PI,altitude:1.2},750)}
+ }
+ function pick(f,fromList=false){
+  if(!f||!ready)return;
+  if(mode==="review"){if(!fromList)pickGeoReview(f);return}
+  if(mode==="chrono"){if(!fromList)chronoPick(f);return}
+  if(mode==="mini")return;
+  if(mode==="free"){selected=f;select.value=keyOf(f);renderCountry();refresh();if(fromList)focusCountry(f);return}
+  // No country labels or feedback revealing a wrong territory in game mode.
+  if(fromList||!target)return;
+  progress.attempts++;
+  if(keyOf(f)===keyOf(target)){
+   resolveLocation(keyOf(target));won.add(keyOf(target));progress.hits++;progress.streak++;lastCorrect=target;
+   status.textContent="Bonne réponse ! "+nameOf(target)+" rejoint ton globe.";
+   status.className="atlas-status atlas-success";
+   target=null;hover=null;skip.hidden=true;
+   challenge.disabled=false;challenge.textContent="Territoire suivant →";
+   if(pool.every(f=>won.has(keyOf(f)))){el("atlasTarget").textContent="Globe complété !";status.textContent="Bravo ! Tous les territoires du défi sont validés.";challenge.disabled=true}
+  }else{
+   markLocationError(keyOf(target),nameOf(target));progress.streak=0;status.textContent="Ce n’est pas le bon territoire. Réessaie !";status.className="atlas-status atlas-wrong";
+  }
+  save();updateStats();refresh();
+ }
+ function showTarget(f){
+  target=f;hover=null;selected=null;lastCorrect=null;el("atlasTarget").textContent="Où se trouve : "+nameOf(f)+" ?";
+  status.textContent="Clique directement sur le bon territoire. Aucun nom n’est affiché au survol.";
+  status.className="atlas-status";challenge.disabled=true;challenge.textContent="Trouve le territoire";skip.hidden=false;
+  save();refresh();
+ }
+ function nextChallenge(){
+  if(!ready||mode!=="game")return;
+  const remaining=pool.filter(f=>!won.has(keyOf(f)));
+  if(!remaining.length){target=null;el("atlasTarget").textContent="Globe complété !";status.textContent="Tous les territoires du défi sont validés.";skip.hidden=true;challenge.disabled=true;save();return}
+  const alternatives=remaining.filter(f=>!target||keyOf(f)!==keyOf(target));
+  const candidates=alternatives.length?alternatives:remaining;
+  showTarget(candidates[Math.floor(Math.random()*candidates.length)]);
+ }
+
+ function miniQuestions(f){
+  const d=countryOf(f);if(!d)return [];
+  const records=[...catalog3.values()];
+  const title=nameOf(f),qs=[];
+  const clean=x=>String(x||"").trim();
+  const caps=x=>Array.isArray(x?.capital)?x.capital.map(clean).filter(Boolean).sort().join(" / "):"";
+  const money=x=>Object.keys(x?.currencies||{}).sort().map(code=>translate(currencies,code,x.currencies[code].name)+" ("+code+")").join(" / ");
+  const langs=x=>Object.entries(x?.languages||{}).map(([code,v])=>translate(languages,code,v)).sort().join(" / ");
+  const area=x=>typeof x?.area==="number"&&Number.isFinite(x.area)&&x.area>=1?Math.round(x.area):0;
+  function add(question,answer,distractors,explanation){
+   answer=clean(answer);if(!answer)return;
+   const key=s=>s.toLocaleLowerCase("fr").normalize("NFC");
+   const used=new Set([key(answer)]),others=[];
+   for(const x of shuffle(distractors.map(clean).filter(Boolean))){if(!used.has(key(x))){used.add(key(x));others.push(x)}if(others.length===3)break}
+   if(others.length!==3)return;
+   const options=shuffle([answer,...others]);qs.push({question,options,correct:options.indexOf(answer),explanation});
+  }
+  const cap=caps(d);add("Quelle est la capitale (ou quelles sont les capitales) de "+title+" d’après la base ?",cap,records.map(caps),"Capitale(s) répertoriée(s) : "+cap+".");
+  const cur=money(d);add("Quelle monnaie ou combinaison de monnaies est répertoriée pour "+title+" ?",cur,records.map(money),"Monnaie(s) : "+cur+".");
+  const lang=langs(d);add("Quelle liste correspond aux langues répertoriées pour "+title+" ?",lang,records.map(langs),"Langues de la base : "+lang+".");
+  const region=regionOf(f);if(REGIONS.slice(0,6).includes(region))add("Dans quelle région du jeu est classé "+title+" ?",region,REGIONS.slice(0,6),"Dans notre découpage cartographique : "+region+".");
+  const a=area(d);
+  if(a){const fmt=n=>nf.format(n)+" km²";add("Quelle est la superficie approximative de "+title+" selon la base ?",fmt(a),[Math.max(1,Math.round(a*.36)),Math.max(1,Math.round(a*.65)),Math.round(a*1.7),Math.round(a*2.4),Math.round(a*4)].map(fmt),"Superficie répertoriée : "+fmt(a)+".")}
+  const borders=Array.isArray(d.borders)?d.borders:[];
+  if(borders.length){
+   const neighbor=catalog3.get(borders[0]);
+   const label=x=>x?.translations?.fra?.common||x?.name?.common||"";
+   if(neighbor)add("Quel territoire est indiqué comme voisin terrestre de "+title+" ?",label(neighbor),records.filter(x=>x.cca3!==d.cca3&&!borders.includes(x.cca3)).map(label),"La base indique notamment une frontière avec "+label(neighbor)+".");
+  }
+  return shuffle(qs).slice(0,5);
+ }
+ function startMini(){
+  if(!selected||mode!=="free"||catalogState!=="ready")return;
+  const qs=miniQuestions(selected);
+  if(qs.length<3){el("atlasMiniNote").textContent="Données insuffisantes pour créer un mini-quiz fiable sur cette destination.";return}
+  mini={key:keyOf(selected),name:nameOf(selected),qs,index:0,score:0,answered:false,finished:false};
+  mode="mini";hover=null;el("atlasFreePanel").hidden=true;el("atlasMiniPanel").hidden=false;
+  el("atlasName").textContent="";select.disabled=true;refresh();renderMini();
+ }
+ function renderMini(){
+  if(!mini)return;
+  const q=mini.qs[mini.index];mini.answered=false;
+  el("atlasMiniName").textContent=mini.name;
+  el("atlasMiniCounter").textContent="Question "+(mini.index+1)+" / "+mini.qs.length+" · "+mini.score+" pt";
+  el("atlasMiniProgress").style.width=((mini.index+1)/mini.qs.length*100)+"%";
+  el("atlasMiniQuestion").textContent=q.question;el("atlasMiniFeedback").textContent="";
+  const options=el("atlasMiniOptions");options.replaceChildren();el("atlasMiniNext").hidden=true;
+  q.options.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=answer;
+   b.addEventListener("click",()=>{
+    if(!mini||mini.answered||mini.finished)return;mini.answered=true;const correct=i===q.correct;if(correct)mini.score++;
+    const region=passportRegions.find(r=>r.name===regionOf(selected))?.id||"";
+    logQuizAnswer({question:q.question,answers:q.options,correct:q.correct,explanation:q.explanation},i,"mini",region,"");
+    Array.from(options.children).forEach((x,j)=>{x.disabled=true;if(j===q.correct)x.classList.add("correct");else if(j===i)x.classList.add("wrong")});
+    el("atlasMiniFeedback").textContent=(correct?"Bonne réponse ! ":"Bonne réponse : "+q.options[q.correct]+". ")+q.explanation;
+    el("atlasMiniCounter").textContent="Question "+(mini.index+1)+" / "+mini.qs.length+" · "+mini.score+" pt";
+    el("atlasMiniNext").textContent=mini.index+1===mini.qs.length?"Voir le résultat →":"Question suivante →";el("atlasMiniNext").hidden=false;
+   });options.append(b)});
+ }
+ function nextMini(){
+  if(!mini||!mini.answered||mini.finished)return;
+  mini.index++;
+  if(mini.index<mini.qs.length){renderMini();return}
+  mini.finished=true;logCompletedQuiz();const total=mini.qs.length,valid=recordCountryVisa(mini.key,mini.name,mini.score,total);
+  el("atlasMiniCounter").textContent="Résultat · "+mini.score+" / "+total;
+  el("atlasMiniQuestion").textContent=valid?"Visa obtenu !":"Mission à retenter";
+  el("atlasMiniOptions").replaceChildren();el("atlasMiniNext").hidden=true;
+  el("atlasMiniFeedback").textContent=valid?"Ton visa de "+mini.name+" rejoint ton passeport.":"Obtiens au moins "+Math.ceil(total*.8)+" bonnes réponses sur "+total+" pour débloquer le visa.";
+ }
+ function tickChrono(){
+  if(!chrono?.active)return;
+  const ms=Math.max(0,chrono.deadline-Date.now()),seconds=Math.ceil(ms/1000);
+  el("atlasTime").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+  el("atlasTime").classList.toggle("urgent",seconds<=10);
+  el("atlasTimeFill").style.width=(ms/(DURATION*1000)*100)+"%";
+  if(ms<=0)finishChrono(true);
+ }
+ function stopClock(){if(chronoTimer!==null){clearInterval(chronoTimer);chronoTimer=null}}
+ function finishChrono(completed){
+  if(!chrono?.active)return;
+  chrono.active=false;stopClock();chrono.target=null;
+  const score=chrono.solved.size,record=completed&&score>chronoBest;
+  if(record){chronoBest=score;pqWrite(CHRONO_KEY,chronoBest);el("atlasChronoBest").textContent=chronoBest}
+  el("atlasChronoTitle").textContent=completed?"Partie terminée !":"Partie abandonnée";
+  el("atlasChronoStatus").textContent=completed?score+" pays trouvé"+(score===1?"":"s")+" en contre-la-montre."+ (record?" Nouveau record personnel !":""):"Tu peux relancer un nouveau défi. Aucun record n’est enregistré pour cette partie.";
+  el("atlasChronoSkip").hidden=true;el("atlasChronoStop").hidden=true;el("atlasChronoStart").hidden=false;el("atlasChronoStart").disabled=!ready;
+  el("atlasChronoStart").textContent="Rejouer →";refresh();
+ }
+ function chronoNext(){
+  if(!chrono?.active)return;
+  if(!chrono.deck.length){finishChrono(true);return}
+  chrono.target=chrono.deck.pop();hover=null;
+  el("atlasChronoTitle").textContent="Où se trouve : "+nameOf(chrono.target)+" ?";refresh();
+ }
+ function startChrono(){
+  if(!ready||mode!=="chrono"||chrono?.active)return;
+  const familiar=new Set(["FRA","DEU","ITA","ESP","PRT","GBR","NOR","SWE","FIN","POL","UKR","ROU","GRC","TUR","RUS","CAN","USA","MEX","BRA","ARG","CHL","PER","COL","VEN","EGY","MAR","DZA","TUN","ZAF","NGA","KEN","ETH","AUS","NZL","CHN","IND","JPN","KOR","THA","VNM","IDN","SAU","IRN","IRQ","PAK","MNG","KAZ"]);
+  const accessible=pool.filter(f=>familiar.has(code3(f))||Number(f.properties.POP_EST)>12000000);
+  const deck=shuffle(accessible.length>=15?accessible:pool);
+  chrono={active:true,deadline:Date.now()+DURATION*1000,deck,solved:new Set(),target:null};
+  el("atlasChronoScore").textContent="0";el("atlasChronoStart").hidden=true;el("atlasChronoSkip").hidden=false;el("atlasChronoStop").hidden=false;
+  el("atlasChronoStatus").textContent="Le chrono est lancé. Trouve le territoire !";
+  chronoNext();tickChrono();chronoTimer=setInterval(tickChrono,150);
+ }
+ function chronoPick(f){
+  if(!chrono?.active||!chrono.target)return;
+  if(Date.now()>=chrono.deadline){finishChrono(true);return}
+  if(keyOf(f)!==keyOf(chrono.target)){markLocationError(keyOf(chrono.target),nameOf(chrono.target));el("atlasChronoStatus").textContent="Pas encore ! Réessaie ou passe au suivant.";return}
+  resolveLocation(keyOf(chrono.target));chrono.solved.add(keyOf(chrono.target));el("atlasChronoScore").textContent=chrono.solved.size;
+  el("atlasChronoStatus").textContent="Bien joué ! +1 point.";chronoNext();
+ }
+ function resetChronoView(){
+  chrono=null;stopClock();el("atlasTime").textContent="02:00";el("atlasTime").classList.remove("urgent");el("atlasTimeFill").style.width="100%";
+  el("atlasChronoTitle").textContent="2 minutes pour explorer";el("atlasChronoScore").textContent="0";
+  el("atlasChronoStatus").textContent="Retrouve le plus de pays possible. Chaque bonne réponse rapporte un point ; le territoire suivant apparaît automatiquement.";
+  el("atlasChronoStart").hidden=false;el("atlasChronoStart").disabled=!ready;el("atlasChronoStart").textContent="Lancer le chrono →";el("atlasChronoSkip").hidden=true;el("atlasChronoStop").hidden=true;
+ }
+
+
+ function nextGeoReview(){
+  if(!ready||mode!=="review")return;
+  const queue=pool.filter(f=>Object.hasOwn(learning.locations,keyOf(f))&&!reviewGeoSeen.has(keyOf(f)));
+  if(!queue.length){reviewGeoTarget=null;el("atlasReviewTitle").textContent="Session terminée";el("atlasReviewStatus").textContent=Object.keys(learning.locations).length+" territoire(s) restent à revoir. Certains peuvent être absents de cette carte.";el("atlasReviewNext").disabled=true;return}
+  reviewGeoTarget=queue[Math.floor(Math.random()*queue.length)];reviewGeoSeen.add(keyOf(reviewGeoTarget));
+  el("atlasReviewTitle").textContent="Où se trouve : "+nameOf(reviewGeoTarget)+" ?";
+  el("atlasReviewStatus").textContent="Clique sur le bon territoire. Aucun nom n’est visible.";el("atlasReviewNext").textContent="Passer →";refresh();
+ }
+ function pickGeoReview(f){
+  if(!reviewGeoTarget)return;
+  if(keyOf(f)!==keyOf(reviewGeoTarget)){el("atlasReviewStatus").textContent="Ce n’est pas le bon territoire. Réessaie.";return}
+  resolveLocation(keyOf(reviewGeoTarget));reviewGeoTarget=null;el("atlasReviewStatus").textContent="Bonne réponse ! Territoire retiré du carnet.";el("atlasReviewNext").textContent="Suivant →";refresh();
+ }
+
+ function setMode(value){
+  if(value===mode&&value==="chrono"){el("atlasChronoStart").disabled=!ready;return}
+  if(chrono?.active)finishChrono(false);
+  if(mode==="mini")mini=null;
+  mode=value;hover=null;const game=value==="game",timed=value==="chrono";
+  el("atlasFreeTab").setAttribute("aria-pressed",String(value==="free"));el("atlasGameTab").setAttribute("aria-pressed",String(game));el("atlasChronoTab").setAttribute("aria-pressed",String(timed));
+  el("atlasFreePanel").hidden=value!=="free";el("atlasMiniPanel").hidden=true;el("atlasReviewPanel").hidden=value!=="review";el("atlasGamePanel").hidden=!game;el("atlasChronoPanel").hidden=!timed;el("atlasStats").hidden=!game;
+  select.disabled=!ready||value!=="free";refresh();
+  if(value==="review"){reviewGeoTarget=null;reviewGeoSeen=new Set();el("atlasReviewNext").disabled=!ready;el("atlasReviewTitle").textContent="Pays à revoir";el("atlasReviewStatus").textContent=Object.keys(learning.locations).length+" territoire(s) enregistré(s).";return}
+  if(timed){resetChronoView();refresh();return}
+  if(!game){renderCountry();return}
+  updateStats();
+  if(!ready){challenge.disabled=true;return}
+  if(target){showTarget(target);return}
+  const pending=pool.find(f=>keyOf(f)===progress.pending&&!won.has(keyOf(f)));
+  if(pending){showTarget(pending);return}
+  if(!pool.some(f=>!won.has(keyOf(f)))){nextChallenge();return}
+  el("atlasTarget").textContent=lastCorrect?"Territoire validé !":"À toi de jouer.";
+  status.textContent=lastCorrect?"Choisis le territoire suivant pour continuer.":"Retrouve les territoires et complète progressivement le globe.";
+  status.className="atlas-status";challenge.disabled=false;challenge.textContent=lastCorrect?"Territoire suivant →":"Commencer →";skip.hidden=true;
+ }
+ function clearProgress(){
+  if(!confirm("Réinitialiser uniquement la progression du défi du globe ?"))return;
+  target=null;lastCorrect=null;selected=null;hover=null;won.clear();progress={won:[],attempts:0,hits:0,streak:0,pending:""};save();updateStats();setMode(mode);
+ }
+ function loadScript(){
+  if(typeof window.Globe==="function")return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+   const s=document.createElement("script"),timer=setTimeout(()=>{s.remove();reject(Error("Délai dépassé"))},12000);
+   s.src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js";
+   s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);s.remove();reject(Error("Bibliothèque inaccessible"))};document.head.appendChild(s);
+  })
+ }
+ async function getData(){
+  const urls=["https://vasturiano.github.io/globe.gl/example/datasets/ne_110m_admin_0_countries.geojson","https://cdn.jsdelivr.net/gh/vasturiano/globe.gl@v2.46.2/example/datasets/ne_110m_admin_0_countries.geojson","https://cdn.jsdelivr.net/gh/holtzy/D3-graph-gallery@master/DATA/world.geojson"];
+  for(const url of urls){try{const data=await fetchJSON(url,9000);if(Array.isArray(data.features)&&data.features.length>100)return data.features}catch(e){console.warn("Atlas : source indisponible",url,e)}}
+  throw Error("Données indisponibles");
+ }
+ async function init(){
+  if(ready){resize();if(globe.resumeAnimation)globe.resumeAnimation();return}
+  if(busy)return;busy=true;retry.hidden=true;loading.hidden=false;loading.textContent="Chargement du globe et des frontières…";
+  loadCatalog();
+  try{
+   const [,features]=await Promise.all([loadScript(),getData()]);
+   countries=features.filter(f=>f.properties&&f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type)&&rawName(f)!=="Territoire");
+   const unique=new Map();
+   countries.forEach(f=>{if(!["antarctica","antarctique","sevenseseas","sevenseas","frenchsouthernandantarcticlands"].includes(normalize(rawName(f)))&&f.properties.CONTINENT!=="Antarctica"&&!unique.has(keyOf(f)))unique.set(keyOf(f),f)});
+   pool=[...unique.values()];
+   if(!pool.length)throw Error("Aucun territoire disponible");
+   host.replaceChildren();
+   globe=new window.Globe(host,{animateIn:false,waitForGlobeReady:false,rendererConfig:{antialias:true,alpha:true}});
+   globe.width(Math.max(280,host.clientWidth)).height(Math.max(300,host.clientHeight))
+    .backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#769ab5").atmosphereAltitude(.075)
+    .showGraticules(true).polygonsData(countries).polygonAltitude(.007)
+    .polygonCapColor(color).polygonSideColor(()=>"#183649").polygonStrokeColor(()=>"#9cb5c7").polygonsTransitionDuration(0)
+    .polygonLabel(()=>"")
+    .onPolygonHover(f=>{hover=f||null;host.style.cursor=f?"pointer":"grab";refresh()}).onPolygonClick(f=>pick(f));
+   const material=globe.globeMaterial();if(material&&material.color)material.color.set("#254966");
+   const texture="https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-dark.jpg",image=new Image();
+   image.crossOrigin="anonymous";image.onload=()=>{if(globe){if(material&&material.color)material.color.set("#ffffff");globe.globeImageUrl(texture)}};image.src=texture;
+   globe.pointOfView({lat:24,lng:12,altitude:2.1},0);
+   const controls=globe.controls();controls.autoRotate=false;controls.enablePan=false;
+   ready=true;fillSelect();reset.disabled=false;loading.hidden=true;setMode(mode);updateStats();
+   if(!target&&progress.pending){const savedTarget=pool.find(f=>keyOf(f)===progress.pending&&!won.has(keyOf(f)));if(savedTarget)target=savedTarget}
+   save();
+   if(typeof ResizeObserver!=="undefined")new ResizeObserver(resize).observe(host);else window.addEventListener("resize",resize);
+   if(el("atlasScreen").hidden&&globe.pauseAnimation)globe.pauseAnimation();else resize();
+  }catch(e){
+   console.warn("PassportQuest : atlas indisponible",e);if(globe&&globe.pauseAnimation)globe.pauseAnimation();globe=null;host.replaceChildren();ready=false;
+   loading.hidden=false;loading.textContent="Le globe est temporairement indisponible (connexion ou WebGL).";
+   status.textContent="Les trois quiz restent accessibles. Tu peux réessayer de charger l’atlas.";
+   retry.hidden=false;challenge.disabled=true;select.disabled=true;reset.disabled=true;el("atlasChronoStart").disabled=true;
+  }finally{busy=false}
+ }
+ function openAtlas(){requestToken++;clearGame();showScreen("atlas");requestAnimationFrame(init)}
+ el("navAtlas").addEventListener("click",openAtlas);el("atlasBack").addEventListener("click",goModes);
+ el("atlasFreeTab").addEventListener("click",()=>setMode("free"));
+ el("atlasGameTab").addEventListener("click",()=>setMode("game"));
+ el("reviewGlobe").addEventListener("click",()=>{openAtlas();setMode("review")});el("atlasReviewNext").addEventListener("click",nextGeoReview);el("atlasReviewBack").addEventListener("click",openReview);
+ el("atlasChronoTab").addEventListener("click",()=>setMode("chrono"));
+ el("atlasMiniStart").addEventListener("click",startMini);el("atlasMiniNext").addEventListener("click",nextMini);el("atlasMiniBack").addEventListener("click",()=>setMode("free"));
+ el("atlasChronoStart").addEventListener("click",startChrono);el("atlasChronoSkip").addEventListener("click",()=>{if(chrono?.active){if(Date.now()>=chrono.deadline){finishChrono(true);return}if(chrono.target)markLocationError(keyOf(chrono.target),nameOf(chrono.target));el("atlasChronoStatus").textContent="Territoire passé.";chronoNext()}});el("atlasChronoStop").addEventListener("click",()=>finishChrono(false));
+ challenge.addEventListener("click",nextChallenge);
+ skip.addEventListener("click",()=>{if(target){markLocationError(keyOf(target),nameOf(target));progress.streak=0;nextChallenge();updateStats()}});
+ el("atlasClear").addEventListener("click",clearProgress);retry.addEventListener("click",()=>{loadCatalog();init()});
+ reset.addEventListener("click",()=>{if(globe)globe.pointOfView({lat:24,lng:12,altitude:2.1},650)});
+ select.addEventListener("change",()=>{if(mode==="free"&&select.value)pick(countries.find(f=>keyOf(f)===select.value),true)});
+ new MutationObserver(()=>{if(!globe||!ready)return;if(el("atlasScreen").hidden){if(chrono?.active)finishChrono(false);if(mode==="mini")setMode("free");if(globe.pauseAnimation)globe.pauseAnimation()}else{if(globe.resumeAnimation)globe.resumeAnimation();requestAnimationFrame(resize)}}).observe(el("atlasScreen"),{attributes:true,attributeFilter:["hidden"]});
+})();
+
 </script>
 </body>
 </html>
