@@ -1,10 +1,10 @@
 # PassportQuest — Documentation technique
 
-[Accueil](accueil.md) · [Utilisateur](utilisateur.md) · [Installation](installation.md) · [Code source V14](index.14.html)
+[Accueil](accueil.md) · [Utilisateur](utilisateur.md) · [Installation](installation.md) · [Code source V14](index.html)
 
 ## 1. Architecture générale
 
-PassportQuest V14 est une application web monopage statique. Le fichier `index.14.html` rassemble les trois couches : structure HTML, styles CSS et logique JavaScript. Il n'y a pas de framework applicatif, de serveur métier, de base de données distante pour les joueurs ni de compilation préalable.
+PassportQuest V14 est une application web monopage statique. Le fichier `index.html` rassemble les trois couches : structure HTML, styles CSS et logique JavaScript. Il n'y a pas de framework applicatif, de serveur métier, de base de données distante pour les joueurs ni de compilation préalable.
 
 La navigation ne recharge pas une nouvelle page HTML : la fonction `showScreen(name)` masque et affiche les sections du document en modifiant leur attribut `hidden`. Le code s'appuie sur le DOM et les événements du navigateur.
 
